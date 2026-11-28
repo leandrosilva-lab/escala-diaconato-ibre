@@ -83,7 +83,7 @@ button.sec{background:var(--navy);color:#fff}
 </head>
 <body>
 <header class="top"><h1>Escala do Diaconato</h1><p class="sub">Igreja Rocha Eterna · <span id="mt"></span></p></header>
-<nav class="tabs" aria-label="Seções"><button type="button" data-t="insc" aria-selected="true">Inscrição</button><button type="button" data-t="escala" aria-selected="false">Escala</button><button type="button" data-t="ceia" aria-selected="false">Santa Ceia</button><button type="button" data-t="eventos" aria-selected="false">Eventos</button><button type="button" data-t="admin" aria-selected="false">Admin</button></nav>
+<nav class="tabs" aria-label="Seções"><button type="button" data-t="insc" aria-selected="true">Inscrição</button><button type="button" data-t="escala" aria-selected="false">Escala</button><button type="button" data-t="ceia" aria-selected="false">Santa Ceia</button><button type="button" data-t="admin" aria-selected="false">Admin</button></nav>
 <main>
 <section id="cfgBox" data-tab="admin" hidden>
   <h2>Ajustes</h2>
@@ -116,6 +116,15 @@ button.sec{background:var(--navy);color:#fff}
   <p class="msg" id="msg" role="status" aria-live="polite"></p>
 </section>
 
+<section id="exInsBox" data-tab="insc" hidden>
+  <h2>Escalas extras</h2>
+  <p class="hint">Eventos especiais, sem limite de vagas e fora da cota de 2 cultos. Escolha seu nome e toque em Inscrever-me.</p>
+  <label class="f" for="xn">Diácono(a)</label>
+  <select id="xn"><option value="">Selecione seu nome</option></select>
+  <div id="exIns"></div>
+  <p class="msg" id="xmsg" role="status" aria-live="polite"></p>
+</section>
+
 <section data-tab="insc">
   <h2>Justificar ausência</h2>
   <p class="hint">Não poderá servir em <b id="jmes"></b>? Justifique: seu nome não entra na escala e fica como ausente justificado.</p>
@@ -135,6 +144,12 @@ button.sec{background:var(--navy);color:#fff}
   <p class="acts"><button class="sec" id="jpg" type="button">Baixar JPG</button><button class="sec" id="ctext" type="button">Copiar texto (WhatsApp)</button></p>
   <p class="msg" id="jmsg" role="status" aria-live="polite"></p>
   <img id="prev" alt="Escala pronta em JPG" hidden>
+</section>
+
+<section id="exEscBox" data-tab="escala" hidden>
+  <h2>Escalas extras</h2>
+  <p class="hint">Eventos especiais fora da escala padrão.</p>
+  <div id="exEsc"></div>
 </section>
 
 <section data-tab="ceia">
@@ -166,22 +181,6 @@ button.sec{background:var(--navy);color:#fff}
   <p class="msg" id="cjmsg" role="status" aria-live="polite"></p>
   <img id="cprev" alt="Escala da Santa Ceia pronta em JPG" hidden style="max-width:100%;margin-top:14px;border:1px solid var(--ln)">
 </section>
-<section data-tab="eventos">
-  <h2>Eventos</h2>
-  <p class="hint">Escalas extras para eventos especiais. Uma função por pessoa em cada evento.</p>
-  <div id="evForm" hidden>
-    <label class="f" for="ev">Evento</label>
-    <select id="ev"></select>
-    <label class="f" for="en" style="margin-top:12px">Diácono(a)</label>
-    <select id="en"><option value="">Selecione seu nome</option></select>
-    <label class="f" for="er" style="margin-top:12px">Função</label>
-    <select id="er"></select>
-    <p><button class="go" id="esend" type="button">Entrar na escala do evento</button></p>
-    <p class="msg" id="emsg" role="status" aria-live="polite"></p>
-  </div>
-  <div id="evList"></div>
-</section>
-
 <section id="waBox" hidden>
   <h2>Suporte</h2>
   <p class="hint">Fale com um administrador.</p>
@@ -202,16 +201,15 @@ button.sec{background:var(--navy);color:#fff}
 </section>
 
 <section id="evAdm" data-tab="admin" hidden>
-  <h2>Criar evento</h2>
-  <p class="hint">Informe as funções separadas por vírgula, com o número de vagas. Ex.: Recepção:4, Apoio:6, Kids:2. Sem número = sem limite.</p>
+  <h2>Criar escala extra</h2>
+  <p class="hint">O evento aparece na aba Inscrição como escala extra, aberto a todos os diáconos e diaconisas, sem limite de vagas.</p>
   <div class="cfg">
     <div><label class="f" for="et">Nome do evento</label><input type="text" id="et" maxlength="60" autocomplete="off"></div>
     <div><label class="f" for="ed">Data</label><input type="date" id="ed"></div>
     <div><label class="f" for="eh">Horário</label><input type="text" id="eh" maxlength="20" placeholder="19h30" autocomplete="off"></div>
-    <div style="flex:1 1 100%"><label class="f" for="ef">Funções e vagas</label><input type="text" id="ef" value="Recepção:4, Apoio:4, Kids:2" autocomplete="off"></div>
-    <div style="flex:1 1 100%"><label class="f" for="eo">Observação (opcional)</label><input type="text" id="eo" maxlength="120" placeholder="Ex.: vestuário, ponto de encontro" autocomplete="off"></div>
+        <div style="flex:1 1 100%"><label class="f" for="eo">Observação (opcional)</label><input type="text" id="eo" maxlength="120" placeholder="Ex.: vestuário, ponto de encontro" autocomplete="off"></div>
   </div>
-  <p><button class="go" id="ecreate" type="button">Criar evento</button></p>
+  <p><button class="go" id="ecreate" type="button">Criar escala extra</button></p>
   <p class="msg" id="ecmsg" role="status" aria-live="polite"></p>
 </section>
 
@@ -1755,7 +1753,7 @@ const sortPt=(a,b)=>a.localeCompare(b,'pt-BR');
 function people(){return Array.isArray(settings.people)&&settings.people.length?settings.people:DEF_PEOPLE}
 function fillNames(id){const el=$(id),v=el.value;el.replaceChildren(h('option',{value:''},'Selecione seu nome'),...NAMES.map(n=>h('option',{value:n,selected:n===v},n)))}
 let peopleSig='';
-function applyPeople(){const p=people();NAMES=p.map(x=>x.n).sort(sortPt);WOMEN=new Set(p.filter(x=>x.f).map(x=>x.n));const sig=NAMES.join('|');if(sig===peopleSig&&$('#en').options.length>1)return;peopleSig=sig;['#nome','#cn','#jn','#en'].forEach(fillNames)}
+function applyPeople(){const p=people();NAMES=p.map(x=>x.n).sort(sortPt);WOMEN=new Set(p.filter(x=>x.f).map(x=>x.n));const sig=NAMES.join('|');if(sig===peopleSig&&$('#xn').options.length>1)return;peopleSig=sig;['#nome','#cn','#jn','#xn'].forEach(fillNames)}
 function renderPeople(){if(!isAdmin)return;const p=people().slice().sort((a,b)=>sortPt(a.n,b.n));$('#pcount').textContent=p.length+' diáconos cadastrados';
  $('#plist').replaceChildren(...p.map(x=>h('li',{},h('span',{},x.n,h('small',{},' · '+(x.f?'diaconisa':'diácono'))),h('button',{class:'xbtn',type:'button',style:'color:var(--navy)',title:'Trocar para '+(x.f?'diácono':'diaconisa'),'aria-label':'Trocar '+x.n+' para '+(x.f?'diácono':'diaconisa'),onclick:()=>{settings.people=people().map(y=>y.n===x.n?{n:y.n,f:!y.f}:y);setSettings();renderAll()}},'Trocar'),h('button',{class:'xbtn',type:'button','aria-label':'Remover '+x.n,onclick:()=>{const pm=$('#pmsg');settings.people=people().filter(y=>y.n!==x.n);setSettings();renderAll();pm.className='msg';pm.textContent=x.n+' removido(a) da lista.'}},'Remover'))))}
 $('#padd').addEventListener('click',()=>{const pm=$('#pmsg'),n=$('#pnew').value.trim().replace(/\s+/g,' ');pm.className='msg';
@@ -1763,54 +1761,51 @@ $('#padd').addEventListener('click',()=>{const pm=$('#pmsg'),n=$('#pnew').value.
  if(people().some(x=>x.n.toLowerCase()===n.toLowerCase())){pm.className='msg err';pm.textContent=n+' já está na lista.';return}
  settings.people=[...people(),{n,f:$('#pfem').value==='f'}];setSettings();$('#pnew').value='';$('#pfem').value='m';renderAll();pm.textContent=n+' adicionado(a) à lista.'});
 
-/* ---------- eventos ---------- */
+/* ---------- escalas extras ---------- */
 function evs(){return(settings.events||[]).slice().sort((a,b)=>String(a.date).localeCompare(String(b.date)))}
-function parseRoles(t){return String(t).split(',').map(x=>x.trim()).filter(Boolean).map(x=>{const m=x.match(/^(.*?)(?:\s*[:=]\s*(\d+))?$/);return[m[1].trim(),m[2]?+m[2]:0]}).filter(r=>r[0])}
-const evId=(n,e)=>slug(n)+'_ev_'+e.id,evL=e=>signups.filter(s=>s.svc==='ev|'+e.id);
-function evRoleOptions(){const e=evs().find(x=>x.id===$('#ev').value),er=$('#er'),cur=er.value;if(!e){er.replaceChildren();return}
- const n=$('#en').value,me=n?evId(n,e):null,L=evL(e);
- er.replaceChildren(...e.roles.map(([r,m])=>{const c=L.filter(s=>s.role===r&&s.id!==me).length,full=m&&c>=m;return h('option',{value:r,disabled:!!full,selected:cur===r},r+' ('+c+(m?'/'+m:'')+')'+(full?' · completo':''))}))}
-function evText(e){const L=evL(e);let t='*'+e.title.toUpperCase()+'*\n'+fmtD(e.date)+(e.time?' · '+e.time:'')+'\n';if(e.note)t+=e.note+'\n';
- e.roles.forEach(([r])=>{const a=L.filter(s=>s.role===r).sort((p,q)=>(p.ts||0)-(q.ts||0));t+='\n*'+r+':* '+(a.length?a.map(s=>s.name).join(', '):'—')});return t}
-function renderEvents(){const list=evs(),sel=$('#ev'),cur=sel.value;$('#evForm').hidden=!list.length;
- sel.replaceChildren(...list.map(e=>h('option',{value:e.id,selected:e.id===cur},fmtD(e.date)+' · '+e.title)));evRoleOptions();
- const box=$('#evList');if(!list.length){box.replaceChildren(h('p',{class:'hint'},'Nenhum evento extra cadastrado.'));return}
- box.replaceChildren(...list.map(e=>{const L=evL(e),g=h('div',{class:'cg'});
-  e.roles.forEach(([r,m])=>{const a=L.filter(s=>s.role===r).sort((p,q)=>(p.ts||0)-(q.ts||0)),b=h('div',{class:'bd'});
-   if(a.length){const dv=h('div');a.forEach((s,i)=>{if(i)dv.append(', ');dv.append(isAdmin?h('button',{class:'nm',type:'button',title:'Remover '+s.name,'aria-label':'Remover '+s.name,onclick:()=>store.del(s.id)},s.name):h('span',{},s.name))});b.append(dv)}else b.append(h('span',{class:'empty'},'—'));
-   g.append(h('div',{class:'hd'},r.toUpperCase()+(m?' · '+a.length+'/'+m:' · '+a.length)),b)});
+const evId=(n,e)=>slug(n)+'_ev_'+e.id,evL=e=>signups.filter(s=>s.svc==='ev|'+e.id).sort((p,q)=>(p.ts||0)-(q.ts||0));
+const evWhen=e=>{const d=new Date(e.date+'T12:00:00'),wd=['Domingo','Segunda','Terça','Quarta','Quinta','Sexta','Sábado'][d.getDay()];return wd+', '+fmtD(e.date)+(e.time?' · '+e.time:'')};
+function evText(e){const L=evL(e);let t='*ESCALA EXTRA · '+e.title.toUpperCase()+'*\n'+evWhen(e)+'\n';if(e.note)t+=e.note+'\n';
+ t+='\n*Inscritos ('+L.length+'):*\n'+(L.length?L.map((s,i)=>(i+1)+'. '+s.name).join('\n'):'—');return t}
+function renderEvents(){const list=evs();$('#exInsBox').hidden=!list.length;$('#exEscBox').hidden=!list.length;if(!list.length)return;
+ const n=$('#xn').value;
+ $('#exIns').replaceChildren(...list.map(e=>{const L=evL(e),mine=n&&L.some(s=>s.id===evId(n,e));
+  return h('div',{class:'row',style:'border:1px solid var(--ln);border-radius:10px;margin-top:10px'+(mine?';background:color-mix(in srgb,var(--blue) 14%,transparent)':'')},
+   h('div',{style:'flex:1'},h('b',{},e.title),h('small',{style:'display:block;color:var(--mu)'},evWhen(e)+' · '+L.length+(L.length===1?' inscrito':' inscritos'))),
+   mine?h('span',{style:'font-weight:700;color:var(--navy)'},'Inscrito(a) ✓'):h('button',{class:'go',type:'button',style:'min-height:40px;padding:8px 14px;width:auto',onclick:()=>evJoin(e)},'Inscrever-me'))}));
+ $('#exEsc').replaceChildren(...list.map(e=>{const L=evL(e),b=h('div',{class:'bd'});
+  if(L.length){const dv=h('div');L.forEach((s,i)=>{if(i)dv.append(', ');dv.append(isAdmin?h('button',{class:'nm',type:'button',title:'Remover '+s.name,'aria-label':'Remover '+s.name,onclick:()=>store.del(s.id)},s.name):h('span',{},s.name))});b.append(dv)}else b.append(h('span',{class:'empty'},'Nenhum inscrito ainda'));
   const msg=h('p',{class:'msg',role:'status','aria-live':'polite'});
   const acts=isAdmin?h('p',{class:'acts'},
    h('button',{class:'sec',type:'button',onclick:async()=>{msg.className='msg';try{await navigator.clipboard.writeText(evText(e));msg.textContent='Texto copiado. Cole no WhatsApp.'}catch(x){msg.className='msg err';msg.textContent='Não foi possível copiar.'}}},'Copiar texto (WhatsApp)'),
    h('button',{class:'sec',type:'button',onclick:()=>evJpg(e,msg)},'Baixar JPG'),
-   h('button',{class:'xbtn',type:'button',onclick:()=>{if(L.length&&msg.dataset.ok!=='1'){msg.dataset.ok='1';msg.className='msg err';msg.textContent='Este evento tem '+L.length+' inscrição(ões). Toque em "Excluir evento" de novo para confirmar.';return}settings.events=(settings.events||[]).filter(x=>x.id!==e.id);setSettings();renderAll()}},'Excluir evento')):'';
-  return h('div',{class:'evc'},h('h3',{},e.title),h('p',{class:'hint',style:'margin:0'},fmtD(e.date)+(e.time?' · '+e.time:'')),e.note?h('p',{class:'dress',style:'margin:8px 0 0'},e.note):'',h('div',{class:'tbl'},g),acts,msg)}))}
-$('#ev').addEventListener('change',evRoleOptions);$('#en').addEventListener('change',evRoleOptions);
-$('#esend').addEventListener('click',async()=>{const m=$('#emsg'),er=t=>{m.className='msg err';m.textContent=t};m.className='msg';
- const e=evs().find(x=>x.id===$('#ev').value),n=$('#en').value,r=$('#er').value;
- if(!e){er('Escolha o evento.');return}if(!n){er('Selecione seu nome.');$('#en').focus();return}if(!r){er('Escolha a função.');return}
- const id=evId(n,e);if(!isAdmin&&signups.some(s=>s.id===id)){er('Você já está neste evento. Só o administrador pode alterar.');return}
- const max=(e.roles.find(x=>x[0]===r)||[])[1]||0;if(max&&evL(e).filter(s=>s.role===r&&s.id!==id).length>=max){er('Essa função já está completa. Escolha outra.');evRoleOptions();return}
- try{await store.set(id,{name:n,svc:'ev|'+e.id,role:r,ts:Date.now()});m.textContent=n+', você está na escala de '+e.title+': '+r+'.';$('#en').value='';renderEvents()}catch(x){er('Não foi possível salvar. Tente de novo.')}});
+   h('button',{class:'xbtn',type:'button',onclick:()=>{if(L.length&&msg.dataset.ok!=='1'){msg.dataset.ok='1';msg.className='msg err';msg.textContent='Esta escala tem '+L.length+' inscrito(s). Toque em "Excluir" de novo para confirmar.';return}settings.events=(settings.events||[]).filter(x=>x.id!==e.id);setSettings();renderAll()}},'Excluir')):'';
+  return h('div',{class:'evc'},h('div',{class:'tbl'},h('div',{class:'cg'},h('div',{class:'hd'},evWhen(e).toUpperCase()+' · '+e.title.toUpperCase()+' (ESCALA EXTRA)'),e.note?h('div',{class:'bd',style:'min-height:0;font-style:italic'},e.note):'',h('div',{class:'hd',style:'background:#2f5d92'},'INSCRITOS · '+L.length),b)),acts,msg)}))}
+async function evJoin(e){const m=$('#xmsg'),n=$('#xn').value;m.className='msg';
+ if(!n){m.className='msg err';m.textContent='Selecione seu nome primeiro.';$('#xn').focus();return}
+ const id=evId(n,e);if(signups.some(s=>s.id===id)){m.textContent=n+', você já está em '+e.title+'.';return}
+ try{await store.set(id,{name:n,svc:'ev|'+e.id,role:'Inscrito',ts:Date.now()});m.textContent=n+', você está na escala extra de '+e.title+'.';renderEvents()}
+ catch(x){m.className='msg err';m.textContent='Não foi possível salvar. Tente de novo.'}}
+$('#xn').addEventListener('change',()=>{$('#xmsg').textContent='';renderEvents()});
 $('#ecreate').addEventListener('click',()=>{const m=$('#ecmsg'),er=t=>{m.className='msg err';m.textContent=t};m.className='msg';
- const title=$('#et').value.trim().replace(/\s+/g,' '),date=$('#ed').value,time=$('#eh').value.trim(),roles=parseRoles($('#ef').value),note=$('#eo').value.trim();
- if(!title){er('Digite o nome do evento.');$('#et').focus();return}if(!date){er('Escolha a data.');$('#ed').focus();return}if(!roles.length){er('Informe pelo menos uma função.');$('#ef').focus();return}
- const id=Date.now().toString(36);settings.events=[...(settings.events||[]),{id,title,date,time,note,roles}];setSettings();
- $('#et').value='';$('#eh').value='';$('#eo').value='';renderAll();m.textContent='Evento "'+title+'" criado. Ele aparece na aba Eventos.'});
+ const title=$('#et').value.trim().replace(/\s+/g,' '),date=$('#ed').value,time=$('#eh').value.trim(),note=$('#eo').value.trim();
+ if(!title){er('Digite o nome do evento.');$('#et').focus();return}if(!date){er('Escolha a data.');$('#ed').focus();return}
+ const id=Date.now().toString(36);settings.events=[...(settings.events||[]),{id,title,date,time,note}];setSettings();
+ $('#et').value='';$('#eh').value='';$('#eo').value='';renderAll();m.textContent='Escala extra "'+title+'" criada. Ela aparece nas abas Inscrição e Escala.'});
 async function evJpg(e,msg){if(!isAdmin)return;msg.className='msg';msg.textContent='Gerando imagem…';
  try{const W=1200,pad=40,c=document.createElement('canvas');c.width=W;c.height=10;const x=c.getContext('2d'),L=evL(e);
   const note=e.note?wrap(x,[{t:e.note}],W-2*pad,24):[];
-  const bl=e.roles.map(([r,mx])=>{const a=L.filter(s=>s.role===r).sort((p,q)=>(p.ts||0)-(q.ts||0));return{t:r.toUpperCase()+(mx?' ('+mx+' pessoas)':''),ls:a.length?wrap(x,[{t:a.map(s=>s.name).join(', ')}],W-2*pad,26):[]}});
-  const bh=b=>Math.max(70,b.ls.length*34+30),H=150+(note.length?note.length*32+30:10)+bl.reduce((a,b)=>a+42+bh(b),0)+90;
+  const ls=L.length?wrap(x,[{t:L.map(s=>s.name).join(', ')}],W-2*pad,26):[];
+  const bh=Math.max(70,ls.length*34+30),H=150+(note.length?note.length*32+30:10)+42+bh+90;
   c.height=H;x.textBaseline='middle';x.fillStyle='#fff';x.fillRect(0,0,W,H);x.fillStyle='#f00';x.fillRect(0,0,W,120);x.fillStyle='#fff';x.textAlign='center';
   let fs=44;x.font='bold '+fs+'px Arial';const tt=e.title.toUpperCase();while(x.measureText(tt).width>W-60&&fs>24){fs-=2;x.font='bold '+fs+'px Arial'}x.fillText(tt,W/2,42);
-  x.font='bold 28px Arial';x.fillText('ESCALA DO DIACONATO · '+fmtD(e.date)+(e.time?' · '+e.time:''),W/2,92);
+  x.font='bold 28px Arial';x.fillText('ESCALA EXTRA · '+evWhen(e).toUpperCase(),W/2,92);
   let yy=150;if(note.length){x.fillStyle='#000';draw(x,note,pad,yy,32,24,'left');yy+=note.length*32+30}else yy+=10;x.lineWidth=1;x.strokeStyle='#000';
-  bl.forEach(b=>{x.fillStyle='#4f81bd';x.fillRect(0,yy,W,42);x.strokeRect(0,yy,W,42);x.fillStyle='#fff';x.textAlign='center';x.font='bold 26px Arial';x.fillText(b.t,W/2,yy+22);yy+=42;
-   x.strokeRect(0,yy,W,bh(b));x.fillStyle='#000';draw(x,b.ls,W/2,yy+(bh(b)-b.ls.length*34)/2+17,34,26,'center');yy+=bh(b)});
+  x.fillStyle='#4f81bd';x.fillRect(0,yy,W,42);x.strokeRect(0,yy,W,42);x.fillStyle='#fff';x.textAlign='center';x.font='bold 26px Arial';x.fillText('INSCRITOS ('+L.length+')',W/2,yy+22);yy+=42;
+  x.strokeRect(0,yy,W,bh);x.fillStyle='#000';draw(x,ls,W/2,yy+(bh-ls.length*34)/2+17,34,26,'center');yy+=bh;
   x.fillStyle='#000';x.textAlign='center';x.font='bold 26px Arial';x.fillText('Servindo com excelência, amor e unidade.',W/2,yy+45);
   const blob=await new Promise(r=>c.toBlob(r,'image/jpeg',.93)),url=URL.createObjectURL(blob),a=document.createElement('a');
-  a.href=url;a.download='escala-'+slug(e.title)+'-'+e.date+'.jpg';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),4000);
+  a.href=url;a.download='escala-extra-'+slug(e.title)+'-'+e.date+'.jpg';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),4000);
   msg.textContent='Imagem baixada.'}catch(x){msg.className='msg err';msg.textContent='Não foi possível gerar a imagem.'}}
 
 /* ---------- início ---------- */
