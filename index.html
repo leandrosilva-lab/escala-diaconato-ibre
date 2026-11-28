@@ -70,21 +70,71 @@ button.sec{background:var(--navy);color:#fff}
 .pixkey{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;padding:12px 14px;margin:0 0 12px;border:1px dashed var(--navy);border-radius:10px;background:var(--bg)}
 .pixkey b{display:block;font-size:17px;word-break:break-all}
 .chk{display:flex;align-items:center;gap:8px;min-height:44px;font-weight:700;cursor:pointer}.chk input{width:22px;height:22px;accent-color:var(--red)}
-.plist{list-style:none;margin:8px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:6px}
-.plist li{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px 6px 6px 12px;border:1px solid var(--ln);border-radius:8px}
-.plist li small{color:var(--mu)}
+.padd{display:flex;flex-wrap:wrap;gap:8px}.padd input{flex:1 1 180px;min-width:0}.padd select{flex:0 1 130px}.padd button.go{width:auto;padding:10px 16px;min-height:44px}
+details.pdet{margin-top:10px;border:1px solid var(--ln);border-radius:10px}
+details.pdet>summary{cursor:pointer;font-weight:700;color:var(--navy);padding:12px 14px;min-height:44px}
+.ptools{display:flex;flex-wrap:wrap;gap:8px;padding:0 14px 10px}
+.ptools input{flex:1 1 160px}.ptools select{flex:0 1 150px}
+.plist{list-style:none;margin:0;padding:0;max-height:320px;overflow-y:auto;border-top:1px solid var(--ln)}
+.plist li{display:flex;align-items:center;gap:6px;padding:4px 8px 4px 14px;border-bottom:1px solid var(--ln);min-height:44px}
+.plist li:last-child{border-bottom:0}
+.plist li span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tag{display:inline-block;font-size:12px;font-weight:700;padding:1px 8px;border-radius:99px;margin-left:6px;background:var(--bg);color:var(--mu);border:1px solid var(--ln)}
+.tag.f{background:#fdeaea;color:#8a0014;border-color:#f3c3c9}
+.ibtn{font:inherit;font-size:13px;font-weight:700;border:1px solid var(--ln);background:transparent;border-radius:6px;padding:4px 8px;min-height:34px;min-width:34px;cursor:pointer;color:var(--navy)}
+.ibtn.del{color:var(--red)}
 .xbtn{font:inherit;font-size:14px;font-weight:700;border:1px solid var(--ln);background:transparent;color:var(--red);border-radius:6px;padding:6px 10px;min-height:36px;cursor:pointer}
 .evc{border:1px solid var(--ln);border-radius:10px;padding:14px;margin-top:14px}
 .evc h3{margin:0 0 2px}
 .evc .tbl{margin-top:10px}
 .cg{display:grid;grid-template-columns:1fr}
 @media (max-width:560px){button.go{width:100%}section{padding:14px}}
+
+.ds-head{display:flex;flex-wrap:wrap;gap:12px;align-items:end;justify-content:space-between}
+.ds-head select{min-width:170px}
+.ds-kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:14px 0}
+.ds-k{border:1px solid var(--ln);border-left:4px solid var(--navy);border-radius:10px;padding:10px 12px;display:flex;flex-direction:column;gap:2px}
+.ds-k.warn{border-left-color:var(--red)}
+.ds-kl{font-size:13px;color:var(--mu);font-weight:700}
+.ds-kv{font-size:26px;line-height:1.15}
+.ds-k small{color:var(--mu);font-size:12px}
+.ds-cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px;align-items:start}
+.ds-card{border:1px solid var(--ln);border-radius:10px;padding:12px 14px;min-width:0}
+.ds-card h3{margin:0 0 8px;font-size:16px}
+.ds-wide{grid-column:1/-1}
+.ds-wl{margin:12px 0 2px;font-size:13px;font-weight:700;color:var(--navy)}
+.ds-sv{display:grid;grid-template-columns:1fr 110px 92px;align-items:center;gap:10px;padding:7px 0;border-top:1px solid var(--ln)}
+.ds-sv .ds-st{justify-self:end}
+.ds-sm{display:block;color:var(--mu);font-size:12px}
+.ds-bw{display:flex;align-items:center;gap:6px}.ds-bw small{color:var(--mu);font-size:12px;min-width:26px}
+.ds-bar{flex:1;height:8px;background:var(--bg);border:1px solid var(--ln);border-radius:99px;overflow:hidden}
+.ds-bar i{display:block;height:100%;background:var(--navy)}.ds-bar i.ok{background:#1f9d55}
+.ds-st{font-size:12px;font-weight:700;padding:1px 9px;border-radius:99px;border:1px solid var(--ln);color:var(--mu);white-space:nowrap}
+.ds-st.bad{background:#fdeaea;color:#8a0014;border-color:#f3c3c9}.ds-st.ok{background:#e4f4ea;color:#0b5a2c;border-color:#bfe3cc}
+.ds-rl{display:grid;grid-template-columns:minmax(90px,38%) 1fr 40px;align-items:center;gap:8px;padding:5px 0}.ds-rl b{text-align:right}
+.ds-ev{display:flex;justify-content:space-between;gap:8px;padding:6px 0;border-top:1px solid var(--ln)}
+.ds-al{margin:0;padding-left:18px}.ds-al li{margin:4px 0}
+.ds-tr{display:flex;align-items:flex-end;gap:10px;min-height:130px}
+.ds-tc{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px}.ds-tc i{display:block;width:100%;max-width:44px;background:var(--navy);border-radius:4px 4px 0 0}.ds-tc.cur i{background:var(--red)}.ds-tc small{color:var(--mu)}
+.ds-chips{display:flex;flex-wrap:wrap;gap:6px}.ds-chips .tag{margin:0;font-size:13px}
+@media (max-width:560px){.ds-sv{grid-template-columns:1fr auto}.ds-sv .ds-bw{grid-column:1/-1;order:3}}
 </style>
 </head>
 <body>
 <header class="top"><h1>Escala do Diaconato</h1><p class="sub">Igreja Rocha Eterna · <span id="mt"></span></p></header>
 <nav class="tabs" aria-label="Seções"><button type="button" data-t="insc" aria-selected="true">Inscrição</button><button type="button" data-t="escala" aria-selected="false">Escala</button><button type="button" data-t="ceia" aria-selected="false">Santa Ceia</button><button type="button" data-t="admin" aria-selected="false">Admin</button></nav>
 <main>
+<section id="dashBox" data-tab="admin" hidden>
+  <div class="ds-head">
+    <div><h2>Dashboard</h2><p class="hint" style="margin:0">Resumo das inscrições do banco de escalas. Atualiza sozinho.</p></div>
+    <div><label class="f" for="dsMon">Mês</label><select id="dsMon"></select></div>
+  </div>
+  <div class="ds-kpis" id="dsK"></div>
+  <div class="ds-cols" id="dsC"></div>
+  <div class="acts"><button class="sec" id="dsCsv" type="button">Baixar CSV do mês</button><button class="sec" id="dsCopy" type="button">Copiar lembrete dos pendentes</button></div>
+  <p class="msg" id="dsMsg" role="status" aria-live="polite"></p>
+</section>
+
 <section id="cfgBox" data-tab="admin" hidden>
   <h2>Ajustes</h2>
   <p class="hint">Mês, data da Ceia, PIX e WhatsApp de suporte.</p>
@@ -189,15 +239,22 @@ button.sec{background:var(--navy);color:#fff}
 
 <section id="pplBox" data-tab="admin" hidden>
   <h2>Diáconos</h2>
-  <p class="hint">Cadastre ou remova nomes da lista. Remover não apaga inscrições já feitas.</p>
-  <div class="cfg">
-    <div><label class="f" for="pnew">Nome</label><input type="text" id="pnew" maxlength="40" autocomplete="off" autocapitalize="words"></div>
-    <div style="flex:0 1 180px"><label class="f" for="pfem">Função</label><select id="pfem"><option value="m">Diácono</option><option value="f">Diaconisa</option></select></div>
-    <button class="go" id="padd" type="button">Adicionar</button>
+  <p class="hint">Cadastre ou remova nomes. Remover não apaga inscrições já feitas.</p>
+  <div class="padd">
+    <input type="text" id="pnew" maxlength="40" autocomplete="off" autocapitalize="words" placeholder="Novo nome" aria-label="Novo nome">
+    <select id="pfem" aria-label="Função"><option value="m">Diácono</option><option value="f">Diaconisa</option></select>
+    <button class="go" id="padd" type="button" aria-label="Adicionar">+ Adicionar</button>
   </div>
   <p class="msg" id="pmsg" role="status" aria-live="polite"></p>
-  <p class="hint" id="pcount"></p>
-  <ul class="plist" id="plist"></ul>
+  <p class="hint" id="pcount" style="margin:0"></p>
+  <details class="pdet" id="pdet">
+    <summary id="psum">Ver lista</summary>
+    <div class="ptools">
+      <input type="text" id="pq" placeholder="Buscar nome" aria-label="Buscar nome" autocomplete="off">
+      <select id="pfil" aria-label="Filtrar"><option value="">Todos</option><option value="m">Diáconos</option><option value="f">Diaconisas</option></select>
+    </div>
+    <ul class="plist" id="plist"></ul>
+  </details>
 </section>
 
 <section id="evAdm" data-tab="admin" hidden>
@@ -1568,7 +1625,7 @@ function renderTable(){const m=bySvc(),g=h('div',{class:'grid'});
  weeks(settings.month).forEach(wk=>{const cs=cols(wk);
   cs.forEach(([t,dt,lab,sp,sf])=>g.append(h('div',{class:'hd'+(sp?' sp':'')},dt?dm(dt)+' ('+lab+')'+(sf?' '+sf:''):'')));
   cs.forEach(([t,dt,lab,sp])=>g.append(sp?h('div',{class:'bd sp'},h('div',{},sp),h('div',{},'(TODOS OS DIÁCONOS)')):h('div',{class:'bd'},dt?cellBody(m.get(key(dt,t))):'')))});
- $('#tbl').replaceChildren(g);$('#adm').textContent=isAdmin?'Toque em um nome para removê-lo da escala.':'Depois de inscrito(a), só o administrador pode alterar ou remover nomes.';renderForm();renderCeia();renderRank();renderPix();renderWa();renderAdminOnly();applyPeople();renderPeople();renderEvents()}
+ $('#tbl').replaceChildren(g);$('#adm').textContent=isAdmin?'Toque em um nome para removê-lo da escala.':'Depois de inscrito(a), só o administrador pode alterar ou remover nomes.';renderForm();renderCeia();renderRank();renderPix();renderWa();renderAdminOnly();applyPeople();renderPeople();renderEvents();renderDash()}
 function renderAll(){renderHead();renderForm();renderTable()}
 
 /* ---------- inscrição ---------- */
@@ -1754,8 +1811,15 @@ function people(){return Array.isArray(settings.people)&&settings.people.length?
 function fillNames(id){const el=$(id),v=el.value;el.replaceChildren(h('option',{value:''},'Selecione seu nome'),...NAMES.map(n=>h('option',{value:n,selected:n===v},n)))}
 let peopleSig='';
 function applyPeople(){const p=people();NAMES=p.map(x=>x.n).sort(sortPt);WOMEN=new Set(p.filter(x=>x.f).map(x=>x.n));const sig=NAMES.join('|');if(sig===peopleSig&&$('#xn').options.length>1)return;peopleSig=sig;['#nome','#cn','#jn','#xn'].forEach(fillNames)}
-function renderPeople(){if(!isAdmin)return;const p=people().slice().sort((a,b)=>sortPt(a.n,b.n));$('#pcount').textContent=p.length+' diáconos cadastrados';
- $('#plist').replaceChildren(...p.map(x=>h('li',{},h('span',{},x.n,h('small',{},' · '+(x.f?'diaconisa':'diácono'))),h('button',{class:'xbtn',type:'button',style:'color:var(--navy)',title:'Trocar para '+(x.f?'diácono':'diaconisa'),'aria-label':'Trocar '+x.n+' para '+(x.f?'diácono':'diaconisa'),onclick:()=>{settings.people=people().map(y=>y.n===x.n?{n:y.n,f:!y.f}:y);setSettings();renderAll()}},'Trocar'),h('button',{class:'xbtn',type:'button','aria-label':'Remover '+x.n,onclick:()=>{const pm=$('#pmsg');settings.people=people().filter(y=>y.n!==x.n);setSettings();renderAll();pm.className='msg';pm.textContent=x.n+' removido(a) da lista.'}},'Remover'))))}
+function renderPeople(){if(!isAdmin)return;const all=people().slice().sort((a,b)=>sortPt(a.n,b.n)),nf=all.filter(x=>x.f).length;
+ $('#pcount').textContent=all.length+' cadastrados · '+(all.length-nf)+' diáconos · '+nf+' diaconisas';$('#psum').textContent='Ver lista ('+all.length+')';
+ const q=$('#pq').value.trim().toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,''),fl=$('#pfil').value;
+ const p=all.filter(x=>(!fl||(fl==='f')===!!x.f)&&(!q||x.n.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').includes(q)));
+ if(!p.length){$('#plist').replaceChildren(h('li',{},h('span',{class:'empty'},'Nenhum nome encontrado.')));return}
+ $('#plist').replaceChildren(...p.map(x=>h('li',{},h('span',{title:x.n},x.n,h('small',{class:'tag'+(x.f?' f':'')},x.f?'diaconisa':'diácono')),
+  h('button',{class:'ibtn',type:'button',title:'Trocar para '+(x.f?'diácono':'diaconisa'),'aria-label':'Trocar '+x.n+' para '+(x.f?'diácono':'diaconisa'),onclick:()=>{settings.people=people().map(y=>y.n===x.n?{n:y.n,f:!y.f}:y);setSettings();renderAll()}},'⇄'),
+  h('button',{class:'ibtn del',type:'button',title:'Remover '+x.n,'aria-label':'Remover '+x.n,onclick:()=>{const pm=$('#pmsg');settings.people=people().filter(y=>y.n!==x.n);setSettings();renderAll();pm.className='msg';pm.textContent=x.n+' removido(a) da lista.'}},'✕'))))}
+$('#pq').addEventListener('input',renderPeople);$('#pfil').addEventListener('change',renderPeople);
 $('#padd').addEventListener('click',()=>{const pm=$('#pmsg'),n=$('#pnew').value.trim().replace(/\s+/g,' ');pm.className='msg';
  if(!n){pm.className='msg err';pm.textContent='Digite o nome.';$('#pnew').focus();return}
  if(people().some(x=>x.n.toLowerCase()===n.toLowerCase())){pm.className='msg err';pm.textContent=n+' já está na lista.';return}
@@ -1807,6 +1871,75 @@ async function evJpg(e,msg){if(!isAdmin)return;msg.className='msg';msg.textConte
   const blob=await new Promise(r=>c.toBlob(r,'image/jpeg',.93)),url=URL.createObjectURL(blob),a=document.createElement('a');
   a.href=url;a.download='escala-extra-'+slug(e.title)+'-'+e.date+'.jpg';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),4000);
   msg.textContent='Imagem baixada.'}catch(x){msg.className='msg err';msg.textContent='Não foi possível gerar a imagem.'}}
+
+/* ---------- dashboard do admin ---------- */
+let dashMon='',dashPend=[],dashLast=null;
+const CEIA_TOTAL=CROLES.reduce((a,r)=>a+r[1],0);
+function firstSunday(ym){const[y,m]=ym.split('-').map(Number);for(let d=1;d<=7;d++){const dt=new Date(y,m-1,d);if(dt.getDay()===0)return ymd(dt)}return ym+'-01'}
+function dashMonths(){const s=new Set([settings.month]);signups.forEach(x=>{const v=String(x.svc);if(v.startsWith('aus|'))s.add(v.slice(4));else if(v.startsWith('ceia|'))s.add(v.slice(5,12));else if(/^\d{4}-\d{2}-\d{2}\|/.test(v))s.add(v.slice(0,7))});return[...s].filter(Boolean).sort().reverse()}
+function dashCalc(ym){const svcs=[];weeks(ym).forEach(wk=>cols(wk).forEach(([t,dt,lab,sp,sf])=>{if(dt)svcs.push({t,dt,sp,sf,wk,k:key(dt,t)})}));
+ const keys=new Set(svcs.map(s=>s.k)),cd=ym===settings.month?ceiaDate():firstSunday(ym);
+ return{svcs,cd,reg:signups.filter(s=>keys.has(s.svc)),aus:signups.filter(s=>s.svc==='aus|'+ym),ceia:signups.filter(s=>s.svc==='ceia|'+cd)}}
+const mLabel=ym=>{const[y,m]=ym.split('-').map(Number);return MESES[m-1]+'/'+y};
+const dsBar=(v,max,cls)=>h('div',{class:'ds-bar'},h('i',{class:cls||'',style:'width:'+(max?Math.min(100,Math.round(v/max*100)):0)+'%'}));
+const dsCard=(title,cls,...k)=>h('div',{class:'ds-card'+(cls?' '+cls:'')},h('h3',{},title),k);
+function renderDash(){const box=$('#dashBox');box.hidden=!isAdmin;if(!isAdmin)return;
+ const ms=dashMonths();if(!ms.includes(dashMon))dashMon=settings.month;
+ $('#dsMon').replaceChildren(...ms.map(m=>h('option',{value:m,selected:m===dashMon},mLabel(m))));
+ const c=dashCalc(dashMon),inMon=new Set(c.reg.map(s=>s.name)),ausN=new Set(c.aus.map(s=>s.name)),
+  esc=NAMES.filter(n=>inMon.has(n)),pend=NAMES.filter(n=>!inMon.has(n)&&!ausN.has(n)),
+  real=c.svcs.filter(s=>!s.sp),lim=real.filter(s=>s.t!=='n'),cap=lim.length*SVC_MAX,used=lim.reduce((a,s)=>a+Math.min(SVC_MAX,svcCount(s.k)),0),
+  pct=NAMES.length?Math.round(esc.length/NAMES.length*100):0,alerts=[];
+ dashPend=pend;dashLast=c;
+ const K=[['Inscrições no mês',c.reg.length,'em '+real.length+' cultos',''],['Diáconos escalados',esc.length+'/'+NAMES.length,pct+'% dos cadastrados',''],
+  ['Sem inscrição',pend.length,pend.length?'ainda precisam escolher':'todos já responderam',pend.length?'warn':''],['Ausências justificadas',c.aus.length,mLabel(dashMon),''],
+  ['Vagas ocupadas',used+'/'+cap,'quartas e domingos de manhã',cap&&used<cap/2?'warn':''],['Santa Ceia',c.ceia.length+'/'+CEIA_TOTAL,fmtD(c.cd),'']];
+ $('#dsK').replaceChildren(...K.map(([l,v,sb,w])=>h('div',{class:'ds-k'+(w?' '+w:'')},h('span',{class:'ds-kl'},l),h('b',{class:'ds-kv'},String(v)),h('small',{},sb))));
+ /* cultos */
+ const wkEls=[...new Set(c.svcs.map(s=>s.wk))].map(wk=>{
+  const rows=c.svcs.filter(s=>s.wk===wk&&!s.sp).map(s=>{const{t,dt,sf,k}=s,n=svcCount(k),isL=t!=='n',
+   miss=isL?rolesFor(t).filter(r=>ROLE_MAX[r]&&roleCount(k,r)<ROLE_MAX[r]).map(r=>r+' '+roleCount(k,r)+'/'+ROLE_MAX[r]):[],
+   nm=(t==='w'?'Qua ':'Dom ')+dm(dt)+' · '+(t==='w'?'noite':t==='m'?'manhã':settings.pm.toLowerCase())+(sf?' · femininas':''),
+   st=!n?['bad','vazio']:isL&&n>=SVC_MAX?['ok','completo']:['mid',isL?'parcial':n+(n>1?' inscritos':' inscrito')];
+   if(!n)alerts.push('Sem inscritos: '+nm);
+   if(sf){const men=signups.filter(x=>x.svc===k&&!WOMEN.has(x.name)).map(x=>x.name);if(men.length)alerts.push('Homens na quarta das femininas ('+dm(dt)+'): '+men.join(', '))}
+   return h('div',{class:'ds-sv'},h('div',{},h('b',{},nm),(miss.length&&n)?h('small',{class:'ds-sm'},'Faltam: '+miss.join(' · ')):null),
+    isL?h('div',{class:'ds-bw'},dsBar(n,SVC_MAX,n>=SVC_MAX?'ok':''),h('small',{},n+'/'+SVC_MAX)):h('span'),h('span',{class:'ds-st '+st[0]},st[1]))});
+  return h('div',{},h('div',{class:'ds-wl'},'Semana de '+dm(wk.w)+' a '+dm(wk.s)),rows)});
+ /* funções */
+ const rc=ROLES.map(r=>[r,c.reg.filter(s=>s.role===r).length]),rmax=Math.max(1,...rc.map(x=>x[1])),nF=esc.filter(n=>WOMEN.has(n)).length;
+ /* santa ceia */
+ const cr=CROLES.map(([r,m])=>[r,m,c.ceia.filter(s=>s.role===r).length]);
+ /* frequência geral */
+ const tot=new Map();signups.forEach(s=>{if(!s.name||String(s.svc).startsWith('aus|'))return;tot.set(s.name,(tot.get(s.name)||0)+1)});
+ const top=[...tot].sort((a,b)=>b[1]-a[1]||sortPt(a[0],b[0])).slice(0,5),tmax0=top.length?top[0][1]:1;
+ /* tendência */
+ const tm=ms.slice(0,6).reverse(),tv=tm.map(m=>dashCalc(m).reg.length),tmax=Math.max(1,...tv);
+ const cards=[
+  dsCard('Alertas','',alerts.length?h('ul',{class:'ds-al'},alerts.map(a=>h('li',{},a))):h('p',{class:'hint',style:'margin:0'},'Nenhum alerta neste mês.')),
+  dsCard('Pendentes ('+pend.length+')','',pend.length?h('div',{class:'ds-chips'},pend.map(n=>h('span',{class:'tag'+(WOMEN.has(n)?' f':'')},n))):h('p',{class:'hint',style:'margin:0'},'Todos os cadastrados já se inscreveram ou justificaram.')),
+  dsCard('Cultos do mês','ds-wide',wkEls),
+  dsCard('Inscrições por função','',rc.map(([r,v])=>h('div',{class:'ds-rl'},h('span',{},r),dsBar(v,rmax),h('b',{},String(v)))),h('p',{class:'hint',style:'margin:8px 0 0'},'Escalados: '+(esc.length-nF)+' diáconos e '+nF+' diaconisas.')),
+  dsCard('Santa Ceia · '+fmtD(c.cd),'',cr.map(([r,m,v])=>h('div',{class:'ds-rl'},h('span',{},r),dsBar(v,m,v>=m?'ok':''),h('b',{},v+'/'+m)))),
+  dsCard('Mais frequentes (todos os meses)','',top.length?top.map(([n,v])=>h('div',{class:'ds-rl'},h('span',{},n),dsBar(v,tmax0),h('b',{},String(v)))):h('p',{class:'hint',style:'margin:0'},'Ainda sem inscrições.')),
+  dsCard('Inscrições por mês','',h('div',{class:'ds-tr'},tm.map((m,i)=>h('div',{class:'ds-tc'+(m===dashMon?' cur':'')},h('b',{},String(tv[i])),h('i',{style:'height:'+Math.max(3,Math.round(tv[i]/tmax*80))+'px'}),h('small',{},MESES[+m.slice(5)-1].slice(0,3))))))
+ ];
+ const ex=evs();if(ex.length)cards.push(dsCard('Escalas extras','',ex.map(e=>h('div',{class:'ds-ev'},h('span',{},e.title+' · '+fmtD(e.date)),h('b',{},evL(e).length+(evL(e).length===1?' inscrito':' inscritos'))))));
+ $('#dsC').replaceChildren(...cards)}
+$('#dsMon').addEventListener('change',e=>{dashMon=e.target.value;renderDash()});
+$('#dsCsv').addEventListener('click',()=>{const m=$('#dsMsg');if(!dashLast)return;
+ const q=v=>'"'+String(v==null?'':v).replace(/"/g,'""')+'"',rows=[['Nome','Culto','Data','Função']],
+  cn=t=>t==='w'?'Quarta-feira':t==='m'?'Domingo manhã':'Domingo '+settings.pm.toLowerCase();
+ dashLast.reg.slice().sort((a,b)=>String(a.svc).localeCompare(String(b.svc))||sortPt(a.name,b.name)).forEach(s=>{const[d,t]=String(s.svc).split('|');rows.push([s.name,cn(t),fmtD(d),s.role])});
+ dashLast.ceia.forEach(s=>rows.push([s.name,'Santa Ceia',fmtD(dashLast.cd),s.role]));
+ dashLast.aus.forEach(s=>rows.push([s.name,'Ausência justificada',mLabel(dashMon),s.role]));
+ const blob=new Blob(['\ufeff'+rows.map(r=>r.map(q).join(';')).join('\r\n')],{type:'text/csv;charset=utf-8'}),url=URL.createObjectURL(blob),a=document.createElement('a');
+ a.href=url;a.download='escala-'+dashMon+'.csv';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),4000);
+ m.className='msg';m.textContent='CSV baixado ('+(rows.length-1)+' linhas).'});
+$('#dsCopy').addEventListener('click',async()=>{const m=$('#dsMsg');m.className='msg';
+ if(!dashPend.length){m.textContent='Não há pendentes neste mês.';return}
+ const t='*Escala do Diaconato · '+mLabel(dashMon)+'*\nAinda faltam escolher os cultos ou justificar ausência:\n'+dashPend.map(n=>'• '+n).join('\n')+'\n\nPor favor, entrem na escala.';
+ try{await navigator.clipboard.writeText(t);m.textContent='Lembrete copiado. Cole no WhatsApp.'}catch(e){m.className='msg err';m.textContent='Não foi possível copiar.'}});
 
 /* ---------- início ---------- */
 try{const c=JSON.parse(localStorage.getItem(LS+'-cfg')||'null');if(c&&c.month){settings=c}}catch(e){}
