@@ -110,7 +110,7 @@ details.pdet>summary{cursor:pointer;font-weight:700;color:var(--navy);padding:12
 .ds-bar{flex:1;height:8px;background:var(--bg);border:1px solid var(--ln);border-radius:99px;overflow:hidden}
 .ds-bar i{display:block;height:100%;background:var(--navy)}.ds-bar i.ok{background:#1f9d55}
 .ds-st{font-size:12px;font-weight:700;padding:1px 9px;border-radius:99px;border:1px solid var(--ln);color:var(--mu);white-space:nowrap}
-.ds-st.bad{background:#fdeaea;color:#8a0014;border-color:#f3c3c9}.ds-st.ok{background:#e4f4ea;color:#0b5a2c;border-color:#bfe3cc}
+.ds-st.mid{background:#fff3c4;color:#6b5000;border-color:#ecd98a}.ds-st.bad{background:#fdeaea;color:#8a0014;border-color:#f3c3c9}.ds-st.ok{background:#e4f4ea;color:#0b5a2c;border-color:#bfe3cc}
 .ds-rl{display:grid;grid-template-columns:minmax(90px,38%) 1fr 40px;align-items:center;gap:8px;padding:5px 0}.ds-rl b{text-align:right}
 .ds-ev{display:flex;justify-content:space-between;gap:8px;padding:6px 0;border-top:1px solid var(--ln)}
 .ds-al{margin:0;padding-left:18px}.ds-al li{margin:4px 0}
@@ -1618,7 +1618,7 @@ let d0=new Date();d0=new Date(d0.getFullYear(),d0.getMonth()+1,1);
 let settings={month:d0.getFullYear()+'-'+String(d0.getMonth()+1).padStart(2,'0'),pm:'Noite'};
 let signups=[],sel=new Map(),store=null,dbRef=null,isAdmin=true;
 const $=s=>document.querySelector(s);
-function h(t,a,...k){const e=document.createElement(t);for(const[x,v]of Object.entries(a||{})){if(x==='class')e.className=v;else if(x.startsWith('on'))e.addEventListener(x.slice(2),v);else if(v===true)e.setAttribute(x,'');else if(v!==false&&v!=null)e.setAttribute(x,v)}k.flat().forEach(c=>{if(c!=null&&c!==false)e.append(c)});return e}
+function h(t,a,...k){const e=document.createElement(t);for(const[x,v]of Object.entries(a||{})){if(x==='class')e.className=v;else if(x.startsWith('on'))e.addEventListener(x.slice(2),v);else if(v===true)e.setAttribute(x,'');else if(v!==false&&v!=null)e.setAttribute(x,v)}k.flat(Infinity).forEach(c=>{if(c!=null&&c!==false)e.append(c)});return e}
 const p2=n=>String(n).padStart(2,'0'),ymd=d=>d.getFullYear()+'-'+p2(d.getMonth()+1)+'-'+p2(d.getDate()),dm=d=>p2(d.getDate())+'/'+p2(d.getMonth()+1);
 const svcCount=(k,ex)=>signups.filter(s=>s.svc===k&&s.id!==ex).length,roleCount=(k,r,ex)=>signups.filter(s=>s.svc===k&&s.role===r&&s.id!==ex).length;
 const MAX_P=2;
@@ -1919,7 +1919,8 @@ async function evJpg(e,msg){if(!isAdmin)return;msg.className='msg';msg.textConte
 let dashMon='',dashPend=[],dashLast=null;
 const CEIA_TOTAL=CROLES.reduce((a,r)=>a+r[1],0);
 function firstSunday(ym){const[y,m]=ym.split('-').map(Number);for(let d=1;d<=7;d++){const dt=new Date(y,m-1,d);if(dt.getDay()===0)return ymd(dt)}return ym+'-01'}
-function dashMonths(){const s=new Set([settings.month]);signups.forEach(x=>{const v=String(x.svc);if(v.startsWith('aus|'))s.add(v.slice(4));else if(v.startsWith('ceia|'))s.add(v.slice(5,12));else if(/^\d{4}-\d{2}-\d{2}\|/.test(v))s.add(v.slice(0,7))});return[...s].filter(Boolean).sort().reverse()}
+function schedMonth(v){const m=String(v).match(/^(\d{4})-(\d{2})-(\d{2})\|([wmn])$/);if(!m)return null;const d=new Date(+m[1],+m[2]-1,+m[3]+(m[4]==='w'?4:0));if(d.getDate()<=7)d.setDate(0);return d.getFullYear()+'-'+p2(d.getMonth()+1)}
+function dashMonths(){const s=new Set([settings.month]);signups.forEach(x=>{const v=String(x.svc);if(v.startsWith('aus|'))s.add(v.slice(4));else if(v.startsWith('ceia|'))s.add(v.slice(5,12));else{const sm=schedMonth(v);if(sm)s.add(sm)}});return[...s].filter(Boolean).sort().reverse()}
 function dashCalc(ym){const svcs=[];weeks(ym).forEach(wk=>cols(wk).forEach(([t,dt,lab,sp,sf])=>{if(dt)svcs.push({t,dt,sp,sf,wk,k:key(dt,t)})}));
  const keys=new Set(svcs.map(s=>s.k)),cd=ym===settings.month?ceiaDate():firstSunday(ym);
  return{svcs,cd,reg:signups.filter(s=>keys.has(s.svc)),aus:signups.filter(s=>s.svc==='aus|'+ym),ceia:signups.filter(s=>s.svc==='ceia|'+cd)}}
