@@ -118,6 +118,39 @@ details.pdet>summary{cursor:pointer;font-weight:700;color:var(--navy);padding:12
 .ds-tc{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px}.ds-tc i{display:block;width:100%;max-width:44px;background:var(--navy);border-radius:4px 4px 0 0}.ds-tc.cur i{background:var(--red)}.ds-tc small{color:var(--mu)}
 .ds-chips{display:flex;flex-wrap:wrap;gap:6px}.ds-chips .tag{margin:0;font-size:13px}
 @media (max-width:560px){.ds-sv{grid-template-columns:1fr auto}.ds-sv .ds-bw{grid-column:1/-1;order:3}}
+
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:
+radial-gradient(70% 45% at 12% -5%,rgba(255,213,138,.65),transparent 70%),
+radial-gradient(55% 40% at 95% 8%,rgba(125,176,232,.50),transparent 70%),
+url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%201440%20420'%20preserveAspectRatio='none'%3E%3Cpath%20fill='rgba%2847%2C93%2C146%2C.10%29'%20d='M0%20250%20L180%20150%20L320%20230%20L520%20110%20L700%20240%20L900%20140%20L1100%20235%20L1280%20160%20L1440%20230%20V420%20H0Z'/%3E%3Cpath%20fill='rgba%2847%2C93%2C146%2C.14%29'%20d='M0%20320%20L220%20230%20L420%20310%20L640%20210%20L860%20310%20L1080%20225%20L1260%20300%20L1440%20250%20V420%20H0Z'/%3E%3Cpath%20fill='rgba%2847%2C93%2C146%2C.20%29'%20d='M0%20380%20C240%20330%20480%20400%20720%20360%20C960%20320%201200%20390%201440%20345%20V420%20H0Z'/%3E%3C/svg%3E") bottom center/100% 42% no-repeat,
+linear-gradient(180deg,#e8f0fb 0%,#f6f2e9 58%,#dfe9f5 100%)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) body::before{background:
+radial-gradient(70% 45% at 12% -5%,rgba(255,196,110,.16),transparent 70%),
+radial-gradient(55% 40% at 95% 8%,rgba(79,129,189,.25),transparent 70%),
+url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%201440%20420'%20preserveAspectRatio='none'%3E%3Cpath%20fill='rgba%28255%2C255%2C255%2C.04%29'%20d='M0%20250%20L180%20150%20L320%20230%20L520%20110%20L700%20240%20L900%20140%20L1100%20235%20L1280%20160%20L1440%20230%20V420%20H0Z'/%3E%3Cpath%20fill='rgba%28255%2C255%2C255%2C.06%29'%20d='M0%20320%20L220%20230%20L420%20310%20L640%20210%20L860%20310%20L1080%20225%20L1260%20300%20L1440%20250%20V420%20H0Z'/%3E%3Cpath%20fill='rgba%28255%2C255%2C255%2C.09%29'%20d='M0%20380%20C240%20330%20480%20400%20720%20360%20C960%20320%201200%20390%201440%20345%20V420%20H0Z'/%3E%3C/svg%3E") bottom center/100% 42% no-repeat,
+linear-gradient(180deg,#0d1220 0%,#131a2b 60%,#0e141f 100%)}}
+:root[data-theme="dark"] body::before{background:
+radial-gradient(70% 45% at 12% -5%,rgba(255,196,110,.16),transparent 70%),
+radial-gradient(55% 40% at 95% 8%,rgba(79,129,189,.25),transparent 70%),
+url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%201440%20420'%20preserveAspectRatio='none'%3E%3Cpath%20fill='rgba%28255%2C255%2C255%2C.04%29'%20d='M0%20250%20L180%20150%20L320%20230%20L520%20110%20L700%20240%20L900%20140%20L1100%20235%20L1280%20160%20L1440%20230%20V420%20H0Z'/%3E%3Cpath%20fill='rgba%28255%2C255%2C255%2C.06%29'%20d='M0%20320%20L220%20230%20L420%20310%20L640%20210%20L860%20310%20L1080%20225%20L1260%20300%20L1440%20250%20V420%20H0Z'/%3E%3Cpath%20fill='rgba%28255%2C255%2C255%2C.09%29'%20d='M0%20380%20C240%20330%20480%20400%20720%20360%20C960%20320%201200%20390%201440%20345%20V420%20H0Z'/%3E%3C/svg%3E") bottom center/100% 42% no-repeat,
+linear-gradient(180deg,#0d1220 0%,#131a2b 60%,#0e141f 100%)}
+.verse{text-align:center;margin:0 0 18px;padding:18px 20px;background:var(--sf);border:1px solid var(--ln);border-top:6px solid #c9a24a;border-radius:12px;box-shadow:0 1px 3px rgba(20,33,61,.08)}
+.verse.ceia{border-top-color:#8a1c3a}
+.verse h2{border:0;padding:0;margin:0 0 8px;font-size:19px}
+.verse blockquote{margin:0 auto 10px;max-width:62ch;font:italic 19px/1.55 Georgia,"Times New Roman",serif}
+.verse cite{display:block;margin-top:4px;font:700 14px/1.3 Arial,Helvetica,sans-serif;font-style:normal;color:var(--mu)}
+.verse p{margin:0 auto;color:var(--mu);font-size:15px;max-width:70ch}
+.pop-ov{position:fixed;inset:0;z-index:60;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(10,18,36,.58);backdrop-filter:blur(3px)}
+.pop{width:100%;max-width:440px;background:var(--sf);color:var(--tx);border-radius:16px;border-top:6px solid #c9a24a;padding:26px 22px 22px;text-align:center;box-shadow:0 18px 50px rgba(0,0,0,.35);animation:popin .22s ease-out}
+.pop.ceia{border-top-color:#8a1c3a}
+.pop.abs{border-top-color:var(--navy)}
+.pop h2{border:0;padding:0;margin:0 0 4px;font-size:24px}
+.pop .pd{margin:0 0 14px;color:var(--mu);font-size:14px}
+.pop blockquote{margin:0 0 18px;font:italic 18px/1.55 Georgia,"Times New Roman",serif}
+.pop cite{display:block;margin-top:6px;font:700 14px/1.3 Arial,Helvetica,sans-serif;font-style:normal;color:var(--mu)}
+.pop button.go{min-width:140px}
+@keyframes popin{from{opacity:0;transform:translateY(10px) scale(.97)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.pop{animation:none}}
 </style>
 </head>
 <body>
@@ -153,6 +186,11 @@ details.pdet>summary{cursor:pointer;font-weight:700;color:var(--navy);padding:12
   </div>
 </section>
 
+<div class="verse" data-tab="insc">
+  <h2>Gratidão a quem serve</h2>
+  <blockquote>“Porque Deus não é injusto para se esquecer da vossa obra e do trabalho de amor que para com o seu nome mostrastes, pois servistes e ainda servis aos santos.”<cite>Hebreus 6:10</cite></blockquote>
+  <p>O serviço dos diáconos nasceu em Atos 6, quando homens de boa reputação foram escolhidos para servir à igreja. Obrigado, diáconos e diaconisas, por cuidarem da casa de Deus com amor, tempo e alegria. Como diz o salmista: “Prefiro estar à porta da casa do meu Deus” (Salmos 84:10).</p>
+</div>
 <section data-tab="insc">
   <h2>Inscrição</h2>
   <p class="hint">Escolha seu nome, marque os cultos e a função.</p>
@@ -202,6 +240,11 @@ details.pdet>summary{cursor:pointer;font-weight:700;color:var(--navy);padding:12
   <div id="exEsc"></div>
 </section>
 
+<div class="verse ceia" data-tab="ceia">
+  <h2>A Ceia do Senhor</h2>
+  <blockquote>“Porque, todas as vezes que comerdes este pão e beberdes o cálice, anunciais a morte do Senhor, até que ele venha.”<cite>1 Coríntios 11:26</cite></blockquote>
+  <p>Para nós, batistas, a Ceia é uma ordenança deixada por Jesus: um memorial da sua morte em nosso lugar e o anúncio de que ele voltará. “Fazei isto em memória de mim” (1 Coríntios 11:24). Obrigado por servirem à mesa do Senhor com reverência e alegria.</p>
+</div>
 <section data-tab="ceia">
   <h2>Santa Ceia</h2>
   <p class="hint">Culto em <b id="cdate"></b> · uma função por pessoa.</p>
@@ -1642,7 +1685,7 @@ $('#send').addEventListener('click',async()=>{const msg=$('#msg');msg.className=
   if(!isAdmin&&signups.some(s=>s.id===me)){msg.className='msg err';msg.textContent='Você já está inscrito(a) em um dos cultos. Só o administrador pode alterar.';renderForm();return}
   if((!k.endsWith('|n')&&svcCount(k,me)>=SVC_MAX)||(ROLE_MAX[role]&&roleCount(k,role,me)>=ROLE_MAX[role])){msg.className='msg err';msg.textContent='Uma das vagas acabou de ser preenchida. Escolha outro culto ou outra função.';renderForm();return}}
  try{for(const[k,role]of sel){await store.set(slug(nome)+'_'+k.replace('|','_'),{name:nome,svc:k,role,ts:Date.now()})}
-  msg.textContent=nome+', você está na escala em '+sel.size+(sel.size>1?' cultos.':' culto.')+(femAviso?' Aviso: a quarta das femininas costuma ser só para diaconisas.':'');sel.clear();$('#nome').value='';renderForm()}
+  msg.textContent=nome+', você está na escala em '+sel.size+(sel.size>1?' cultos.':' culto.')+(femAviso?' Aviso: a quarta das femininas costuma ser só para diaconisas.':'');thanksPop(nome,'serv','Inscrição registrada em '+sel.size+(sel.size>1?' cultos.':' culto.'));sel.clear();$('#nome').value='';renderForm()}
  catch(e){msg.className='msg err';msg.textContent='Não foi possível salvar. Tente de novo.'}});
 
 /* ---------- configuração ---------- */
@@ -1706,7 +1749,7 @@ $('#csend').addEventListener('click',async()=>{const m=$('#cmsg');m.className='m
  const id=slug(n)+'_ceia_'+d,max=CROLES.find(z=>z[0]===r)[1];
  if(!isAdmin&&signups.some(s=>s.id===id)){m.className='msg err';m.textContent='Você já está na escala da Santa Ceia. Só o administrador pode alterar.';return}
  if(signups.filter(s=>s.svc==='ceia|'+d&&s.role===r&&s.id!==id).length>=max){m.className='msg err';m.textContent='Essa função já está completa. Escolha outra.';renderCeia();return}
- try{await store.set(id,{name:n,svc:'ceia|'+d,role:r,ts:Date.now()});m.textContent=n+', você está na escala da Santa Ceia: '+r+'.';$('#cn').value='';renderCeia()}
+ try{await store.set(id,{name:n,svc:'ceia|'+d,role:r,ts:Date.now()});m.textContent=n+', você está na escala da Santa Ceia: '+r+'.';thanksPop(n,'ceia','Santa Ceia · '+r);$('#cn').value='';renderCeia()}
  catch(e){m.className='msg err';m.textContent='Não foi possível salvar. Tente de novo.'}});
 function makeCeiaJpg(){const W=1200,pad=40,c=document.createElement('canvas');c.width=W;c.height=10;const x=c.getContext('2d');
  const d=ceiaDate(),L=signups.filter(s=>s.svc==='ceia|'+d);
@@ -1784,7 +1827,7 @@ $('#jsend').addEventListener('click',async()=>{const m=$('#ajmsg'),er=t=>{m.clas
  if(mot==='Outros'&&!tx){er('Escreva o motivo.');$('#jt').focus();return}
  if(!isAdmin&&myAus(n)){er('Você já justificou neste mês. Só o administrador pode alterar.');return}
  const c=userCount(n);if(c>0){er('Você já está inscrito(a) em '+c+(c>1?' cultos':' culto')+' neste mês. Peça ao administrador para remover antes de justificar.');return}
- try{await store.set(ausId(n),{name:n,svc:ausKey(),role:mot==='Outros'?'Outros: '+tx:mot,ts:Date.now()});m.textContent=n+', sua ausência foi registrada.';$('#jn').value='';$('#jt').value='';renderForm()}
+ try{await store.set(ausId(n),{name:n,svc:ausKey(),role:mot==='Outros'?'Outros: '+tx:mot,ts:Date.now()});m.textContent=n+', sua ausência foi registrada.';absencePop(n,mot);$('#jn').value='';$('#jt').value='';renderForm()}
  catch(e){er('Não foi possível salvar. Tente de novo.')}});
 
 function waLink(t){const d=String(t||'').replace(/\D/g,'');if(d.length<10)return null;return 'https://wa.me/'+(d.length<=11?'55'+d:d)+'?text='+encodeURIComponent('Olá! Preciso de ajuda com a escala do diaconato.')}
@@ -1848,7 +1891,7 @@ function renderEvents(){const list=evs();$('#exInsBox').hidden=!list.length;$('#
 async function evJoin(e){const m=$('#xmsg'),n=$('#xn').value;m.className='msg';
  if(!n){m.className='msg err';m.textContent='Selecione seu nome primeiro.';$('#xn').focus();return}
  const id=evId(n,e);if(signups.some(s=>s.id===id)){m.textContent=n+', você já está em '+e.title+'.';return}
- try{await store.set(id,{name:n,svc:'ev|'+e.id,role:'Inscrito',ts:Date.now()});m.textContent=n+', você está na escala extra de '+e.title+'.';renderEvents()}
+ try{await store.set(id,{name:n,svc:'ev|'+e.id,role:'Inscrito',ts:Date.now()});m.textContent=n+', você está na escala extra de '+e.title+'.';thanksPop(n,'serv','Escala extra · '+e.title);renderEvents()}
  catch(x){m.className='msg err';m.textContent='Não foi possível salvar. Tente de novo.'}}
 $('#xn').addEventListener('change',()=>{$('#xmsg').textContent='';renderEvents()});
 $('#ecreate').addEventListener('click',()=>{const m=$('#ecmsg'),er=t=>{m.className='msg err';m.textContent=t};m.className='msg';
@@ -1940,6 +1983,49 @@ $('#dsCopy').addEventListener('click',async()=>{const m=$('#dsMsg');m.className=
  if(!dashPend.length){m.textContent='Não há pendentes neste mês.';return}
  const t='*Escala do Diaconato · '+mLabel(dashMon)+'*\nAinda faltam escolher os cultos ou justificar ausência:\n'+dashPend.map(n=>'• '+n).join('\n')+'\n\nPor favor, entrem na escala.';
  try{await navigator.clipboard.writeText(t);m.textContent='Lembrete copiado. Cole no WhatsApp.'}catch(e){m.className='msg err';m.textContent='Não foi possível copiar.'}});
+
+/* ---------- mensagens de agradecimento (pop-up) ---------- */
+const VERS_SERV=[
+ ['Porque Deus não é injusto para se esquecer da vossa obra e do trabalho de amor que para com o seu nome mostrastes, pois servistes e ainda servis aos santos.','Hebreus 6:10'],
+ ['Portanto, meus amados irmãos, sede firmes, inabaláveis e sempre abundantes na obra do Senhor, sabendo que, no Senhor, o vosso trabalho não é vão.','1 Coríntios 15:58'],
+ ['E tudo quanto fizerdes, fazei-o de coração, como para o Senhor e não para os homens.','Colossenses 3:23'],
+ ['E não nos cansemos de fazer o bem, porque a seu tempo ceifaremos, se não desfalecermos.','Gálatas 6:9'],
+ ['Servi uns aos outros, cada um conforme o dom que recebeu, como bons despenseiros da multiforme graça de Deus.','1 Pedro 4:10'],
+ ['Prefiro estar à porta da casa do meu Deus a morar nas tendas da perversidade.','Salmos 84:10'],
+ ['Muito bem, servo bom e fiel! Sobre o pouco foste fiel, sobre muito te colocarei.','Mateus 25:21'],
+ ['Se alguém me serve, siga-me; e, onde eu estiver, ali estará também o meu servo. E, se alguém me servir, o Pai o honrará.','João 12:26']];
+const VERS_CEIA=[
+ ['Em tudo, dai graças, porque esta é a vontade de Deus em Cristo Jesus a vosso respeito.','1 Tessalonicenses 5:18'],
+ ['Rendei graças ao SENHOR, porque ele é bom, porque a sua misericórdia dura para sempre.','Salmos 107:1'],
+ ['Porque Deus não é injusto para se esquecer da vossa obra e do trabalho de amor que para com o seu nome mostrastes, pois servistes e ainda servis aos santos.','Hebreus 6:10'],
+ ['Portanto, meus amados irmãos, sede firmes, inabaláveis e sempre abundantes na obra do Senhor, sabendo que, no Senhor, o vosso trabalho não é vão.','1 Coríntios 15:58'],
+ ['E tudo quanto fizerdes, fazei-o de coração, como para o Senhor e não para os homens.','Colossenses 3:23']];
+let popN=Math.floor(Math.random()*8);
+function thanksPop(nome,kind,detail){const old=document.querySelector('.pop-ov');if(old)old.remove();
+ const L=kind==='ceia'?VERS_CEIA:VERS_SERV,v=L[popN++%L.length],prev=document.activeElement;
+ const close=()=>{document.removeEventListener('keydown',onKey);ov.remove();if(prev&&prev.focus)try{prev.focus()}catch(e){}},onKey=e=>{if(e.key==='Escape')close()};
+ const ok=h('button',{class:'go',type:'button',onclick:close},'Amém'),
+  ov=h('div',{class:'pop-ov',onclick:e=>{if(e.target===ov)close()}},
+   h('div',{class:'pop'+(kind==='ceia'?' ceia':''),role:'dialog','aria-modal':'true','aria-labelledby':'popT'},
+    h('h2',{id:'popT'},'Obrigado, '+nome+'!'),detail?h('p',{class:'pd'},detail):null,
+    h('blockquote',{},'“'+v[0]+'”',h('cite',{},v[1])),ok));
+ document.body.append(ov);document.addEventListener('keydown',onKey);ok.focus()}
+
+/* ---------- mensagem ao justificar ausência ---------- */
+const MSG_AUS={
+ 'Doença':['Sentimos muito. Cuide-se, descanse e fique em paz: sua ausência está justificada. Estamos orando pela sua recuperação.','Sara-me, SENHOR, e serei sarado; salva-me, e serei salvo; porque tu és o meu louvor.','Jeremias 17:14'],
+ 'Viagem':['Boa viagem! Sua ausência está justificada. Que o Senhor guarde você no caminho e o traga de volta em paz.','O SENHOR guardará a tua saída e a tua entrada, desde agora e para sempre.','Salmos 121:8'],
+ 'Trabalho':['Obrigado por avisar. Sua ausência está justificada. Que o Senhor abençoe o seu trabalho e dê forças nesta correria.','Confirma sobre nós a obra das nossas mãos; sim, confirma a obra das nossas mãos.','Salmos 90:17'],
+ 'Outros':['Obrigado por avisar. Sua ausência está justificada. Estamos orando por você e pela sua família.','Lançando sobre ele toda a vossa ansiedade, porque ele tem cuidado de vós.','1 Pedro 5:7']};
+function absencePop(nome,mot){const old=document.querySelector('.pop-ov');if(old)old.remove();
+ const m=MSG_AUS[mot]||MSG_AUS.Outros,prev=document.activeElement;
+ const close=()=>{document.removeEventListener('keydown',onKey);ov.remove();if(prev&&prev.focus)try{prev.focus()}catch(e){}},onKey=e=>{if(e.key==='Escape')close()};
+ const ok=h('button',{class:'go',type:'button',onclick:close},'Amém'),
+  ov=h('div',{class:'pop-ov',onclick:e=>{if(e.target===ov)close()}},
+   h('div',{class:'pop abs',role:'dialog','aria-modal':'true','aria-labelledby':'popT'},
+    h('h2',{id:'popT'},'Obrigado por avisar, '+nome+'!'),h('p',{class:'pd'},m[0]),
+    h('blockquote',{},'“'+m[1]+'”',h('cite',{},m[2])),ok));
+ document.body.append(ov);document.addEventListener('keydown',onKey);ok.focus()}
 
 /* ---------- início ---------- */
 try{const c=JSON.parse(localStorage.getItem(LS+'-cfg')||'null');if(c&&c.month){settings=c}}catch(e){}
