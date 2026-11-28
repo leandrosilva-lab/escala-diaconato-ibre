@@ -67,21 +67,34 @@ button.sec{background:var(--navy);color:#fff}
 #qr{display:block;max-width:100%;height:auto;background:#fff;border:1px solid var(--ln);margin:8px 0}
 #pixCode{width:100%;max-width:560px;min-height:90px;font:13px/1.3 monospace;color:var(--tx);background:var(--bg);border:1px solid var(--ln);border-radius:6px;padding:8px}
 .rk{width:100%;border-collapse:collapse;font-size:15px}.rk th{background:#4f81bd;color:#fff;padding:8px;border:1px solid #000}.rk td{padding:8px;border:1px solid #000;text-align:center}.rk td.n{text-align:left}.rk tr.top td{background:#fff3c4;font-weight:700}
+.pixkey{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;padding:12px 14px;margin:0 0 12px;border:1px dashed var(--navy);border-radius:10px;background:var(--bg)}
+.pixkey b{display:block;font-size:17px;word-break:break-all}
+.chk{display:flex;align-items:center;gap:8px;min-height:44px;font-weight:700;cursor:pointer}.chk input{width:22px;height:22px;accent-color:var(--red)}
+.plist{list-style:none;margin:8px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:6px}
+.plist li{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px 6px 6px 12px;border:1px solid var(--ln);border-radius:8px}
+.plist li small{color:var(--mu)}
+.xbtn{font:inherit;font-size:14px;font-weight:700;border:1px solid var(--ln);background:transparent;color:var(--red);border-radius:6px;padding:6px 10px;min-height:36px;cursor:pointer}
+.evc{border:1px solid var(--ln);border-radius:10px;padding:14px;margin-top:14px}
+.evc h3{margin:0 0 2px}
+.evc .tbl{margin-top:10px}
+.cg{display:grid;grid-template-columns:1fr}
 @media (max-width:560px){button.go{width:100%}section{padding:14px}}
 </style>
 </head>
 <body>
 <header class="top"><h1>Escala do Diaconato</h1><p class="sub">Igreja Rocha Eterna · <span id="mt"></span></p></header>
-<nav class="tabs" aria-label="Seções"><button type="button" data-t="insc" aria-selected="true">Inscrição</button><button type="button" data-t="escala" aria-selected="false">Escala</button><button type="button" data-t="ceia" aria-selected="false">Santa Ceia</button><button type="button" data-t="admin" aria-selected="false">Admin</button></nav>
+<nav class="tabs" aria-label="Seções"><button type="button" data-t="insc" aria-selected="true">Inscrição</button><button type="button" data-t="escala" aria-selected="false">Escala</button><button type="button" data-t="ceia" aria-selected="false">Santa Ceia</button><button type="button" data-t="eventos" aria-selected="false">Eventos</button><button type="button" data-t="admin" aria-selected="false">Admin</button></nav>
 <main>
 <section id="cfgBox" data-tab="admin" hidden>
   <h2>Ajustes</h2>
   <p class="hint">Mês, data da Ceia, PIX e WhatsApp de suporte.</p>
+  <p class="hint" id="pkCheck" aria-live="polite"></p>
   <div class="cfg">
     <div><label class="f" for="mon">Mês da escala</label><input type="month" id="mon"></div>
     <div><label class="f" for="cd">Data da Ceia</label><input type="date" id="cd"></div>
     <div><label class="f" for="pm">Domingo (2º culto)</label>
       <select id="pm"><option>Noite</option><option>Tarde</option></select></div>
+    <div><label class="f" for="pt">Tipo da chave PIX</label><select id="pt"><option value="auto">Automático</option><option value="cpf">CPF</option><option value="cnpj">CNPJ</option><option value="tel">Telefone</option><option value="email">E-mail</option><option value="evp">Aleatória</option></select></div>
     <div><label class="f" for="pk">Chave PIX</label><input type="text" id="pk" autocomplete="off"></div>
     <div><label class="f" for="pn">Recebedor</label><input type="text" id="pn" autocomplete="off"></div>
     <div><label class="f" for="pc">Cidade</label><input type="text" id="pc" autocomplete="off"></div>
@@ -130,7 +143,8 @@ button.sec{background:var(--navy);color:#fff}
   <p class="dress"><b>Vestuário</b> · Homens: terno, camisa preta e gravata bordô · Mulheres: vestido preto.</p>
   <div id="pixBox" hidden>
     <h3>Contribuir (PIX)</h3>
-    <p class="hint">Escolha o valor, escaneie o QR Code ou copie o código.</p>
+    <p class="hint">Escolha o valor, escaneie o QR Code ou copie o código. Se preferir, use a chave PIX direto no app do banco.</p>
+    <div class="pixkey"><div><span class="hint" style="margin:0">Chave PIX <span id="pkType"></span></span><b id="pkShow"></b><span class="hint" style="margin:0" id="pkName"></span></div><button class="sec" id="pkCopy" type="button">Copiar chave</button></div>
     <div class="amts" id="amts"></div>
     <div id="pixOut" hidden>
       <canvas id="qr" width="300" height="300" aria-label="QR Code do PIX"></canvas>
@@ -152,10 +166,53 @@ button.sec{background:var(--navy);color:#fff}
   <p class="msg" id="cjmsg" role="status" aria-live="polite"></p>
   <img id="cprev" alt="Escala da Santa Ceia pronta em JPG" hidden style="max-width:100%;margin-top:14px;border:1px solid var(--ln)">
 </section>
+<section data-tab="eventos">
+  <h2>Eventos</h2>
+  <p class="hint">Escalas extras para eventos especiais. Uma função por pessoa em cada evento.</p>
+  <div id="evForm" hidden>
+    <label class="f" for="ev">Evento</label>
+    <select id="ev"></select>
+    <label class="f" for="en" style="margin-top:12px">Diácono(a)</label>
+    <select id="en"><option value="">Selecione seu nome</option></select>
+    <label class="f" for="er" style="margin-top:12px">Função</label>
+    <select id="er"></select>
+    <p><button class="go" id="esend" type="button">Entrar na escala do evento</button></p>
+    <p class="msg" id="emsg" role="status" aria-live="polite"></p>
+  </div>
+  <div id="evList"></div>
+</section>
+
 <section id="waBox" hidden>
   <h2>Suporte</h2>
   <p class="hint">Fale com um administrador.</p>
   <div class="amts" id="waBtns"></div>
+</section>
+
+<section id="pplBox" data-tab="admin" hidden>
+  <h2>Diáconos</h2>
+  <p class="hint">Cadastre ou remova nomes da lista. Remover não apaga inscrições já feitas.</p>
+  <div class="cfg">
+    <div><label class="f" for="pnew">Nome</label><input type="text" id="pnew" maxlength="40" autocomplete="off" autocapitalize="words"></div>
+    <div style="flex:0 1 180px"><label class="f" for="pfem">Função</label><select id="pfem"><option value="m">Diácono</option><option value="f">Diaconisa</option></select></div>
+    <button class="go" id="padd" type="button">Adicionar</button>
+  </div>
+  <p class="msg" id="pmsg" role="status" aria-live="polite"></p>
+  <p class="hint" id="pcount"></p>
+  <ul class="plist" id="plist"></ul>
+</section>
+
+<section id="evAdm" data-tab="admin" hidden>
+  <h2>Criar evento</h2>
+  <p class="hint">Informe as funções separadas por vírgula, com o número de vagas. Ex.: Recepção:4, Apoio:6, Kids:2. Sem número = sem limite.</p>
+  <div class="cfg">
+    <div><label class="f" for="et">Nome do evento</label><input type="text" id="et" maxlength="60" autocomplete="off"></div>
+    <div><label class="f" for="ed">Data</label><input type="date" id="ed"></div>
+    <div><label class="f" for="eh">Horário</label><input type="text" id="eh" maxlength="20" placeholder="19h30" autocomplete="off"></div>
+    <div style="flex:1 1 100%"><label class="f" for="ef">Funções e vagas</label><input type="text" id="ef" value="Recepção:4, Apoio:4, Kids:2" autocomplete="off"></div>
+    <div style="flex:1 1 100%"><label class="f" for="eo">Observação (opcional)</label><input type="text" id="eo" maxlength="120" placeholder="Ex.: vestuário, ponto de encontro" autocomplete="off"></div>
+  </div>
+  <p><button class="go" id="ecreate" type="button">Criar evento</button></p>
+  <p class="msg" id="ecmsg" role="status" aria-live="polite"></p>
 </section>
 
 <section id="rankBox" data-tab="admin" hidden>
@@ -1450,7 +1507,7 @@ window.QRLib=true})();
 /* Configuração do projeto Firebase escala-diaconato */
 const FIREBASE_CONFIG={apiKey:"AIzaSyDjzCrOa9-apzUEc9ohQJ4PLaQouHGRMV8",authDomain:"escala-diaconato.firebaseapp.com",projectId:"escala-diaconato",storageBucket:"escala-diaconato.firebasestorage.app",messagingSenderId:"28365197894",appId:"1:28365197894:web:e08d90e6479fe48a8c7047"};
 const ROLES=['Recepção 1','Recepção 2','Apoio','Kids'];
-const NAMES=['Afra Moura','Eduarda','Rafael','Gilva','Carla','Gabriel','Camila','Pedro Cardoso','Vânia Cardoso','Cristina','Arlene','Paulo','Graziela','Nayara','Alda','Neto','Gláucia','Ludmila Amorim','Ludmila Canuto','Verônica','Sirlene','Juliana Bomfim','Laianna','Franklin','Cássia','Júnior Menezes','Geane','Patricia Agra','Wellington','Quitéria','Janaína','Fabiana','Elio','Fabio','Thaisa','Jenilde','Tânia','Genilda','Selma Silva','Selma Soares','Ricardo Gondim','Vicente','Tayrone','Socorro'].sort((a,b)=>a.localeCompare(b,'pt-BR'));
+let NAMES=['Afra Moura','Eduarda','Rafael','Gilva','Carla','Gabriel','Camila','Pedro Cardoso','Vânia Cardoso','Cristina','Arlene','Paulo','Graziela','Nayara','Alda','Neto','Gláucia','Ludmila Amorim','Ludmila Canuto','Verônica','Sirlene','Juliana Bomfim','Laianna','Franklin','Cássia','Júnior Menezes','Geane','Patricia Agra','Wellington','Quitéria','Janaína','Fabiana','Elio','Fabio','Thaisa','Jenilde','Tânia','Genilda','Selma Silva','Selma Soares','Ricardo Gondim','Vicente','Tayrone','Socorro'].sort((a,b)=>a.localeCompare(b,'pt-BR'));
 const ROLE_MAX={'Recepção 1':2,'Recepção 2':2,'Kids':2},SVC_MAX=6;
 const MESES=['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'];
 const INSTR=[
@@ -1467,7 +1524,7 @@ function h(t,a,...k){const e=document.createElement(t);for(const[x,v]of Object.e
 const p2=n=>String(n).padStart(2,'0'),ymd=d=>d.getFullYear()+'-'+p2(d.getMonth()+1)+'-'+p2(d.getDate()),dm=d=>p2(d.getDate())+'/'+p2(d.getMonth()+1);
 const svcCount=(k,ex)=>signups.filter(s=>s.svc===k&&s.id!==ex).length,roleCount=(k,r,ex)=>signups.filter(s=>s.svc===k&&s.role===r&&s.id!==ex).length;
 const MAX_P=2;
-const WOMEN=new Set(['Afra Moura','Eduarda','Gilva','Carla','Camila','Vânia Cardoso','Cristina','Arlene','Graziela','Nayara','Alda','Gláucia','Ludmila Amorim','Ludmila Canuto','Verônica','Sirlene','Juliana Bomfim','Laianna','Cássia','Geane','Patricia Agra','Quitéria','Janaína','Fabiana','Thaisa','Jenilde','Tânia','Genilda','Selma Silva','Selma Soares','Socorro']);
+let WOMEN=new Set(['Afra Moura','Eduarda','Gilva','Carla','Camila','Vânia Cardoso','Cristina','Arlene','Graziela','Nayara','Alda','Gláucia','Ludmila Amorim','Ludmila Canuto','Verônica','Sirlene','Juliana Bomfim','Laianna','Cássia','Geane','Patricia Agra','Quitéria','Janaína','Fabiana','Thaisa','Jenilde','Tânia','Genilda','Selma Silva','Selma Soares','Socorro']);
 const isFemKey=k=>weeks(settings.month).some(wk=>wk.fem&&key(wk.w,'w')===k);
 function userCount(nome){const ks=new Set();weeks(settings.month).forEach(wk=>cols(wk).forEach(([t,dt])=>{if(dt)ks.add(key(dt,t))}));return signups.filter(s=>s.name===nome&&ks.has(s.svc)).length}
 function curId(k){const n=$('#nome').value;return n?slug(n)+'_'+k.replace('|','_'):null}
@@ -1491,11 +1548,11 @@ store={
  async set(id,o){if(dbRef){await dbRef.collection('signups').doc(id).set(o)}else{signups=signups.filter(s=>s.id!==id);signups.push({id,...o});localSave();renderTable()}},
  async del(id){if(dbRef){await dbRef.collection('signups').doc(id).delete()}else{signups=signups.filter(s=>s.id!==id);localSave();renderTable()}}
 };
-async function setSettings(){const v={month:settings.month,pm:settings.pm,ceia:settings.ceia||null,pix:settings.pix||null,wa:settings.wa||null};
+async function setSettings(){const v={month:settings.month,pm:settings.pm,ceia:settings.ceia||null,pix:settings.pix||null,wa:settings.wa||null,people:settings.people||null,events:settings.events||[]};
  if(dbRef){try{await dbRef.doc('settings/main').set(v)}catch(e){}}else{try{localStorage.setItem(LS+'-cfg',JSON.stringify(v))}catch(e){}}}
 
 /* ---------- renderização ---------- */
-function renderHead(){const[y,m]=settings.month.split('-').map(Number);$('#mt').textContent=MESES[m-1].toUpperCase()+'/'+y;$('#jmes').textContent=MESES[m-1]+'/'+y;$('#mon').value=settings.month;$('#pm').value=settings.pm;$('#cd').value=ceiaDate();const px=settings.pix||{};$('#pk').value=px.key||'';$('#pn').value=px.name||'';$('#pc').value=px.city||'';const wa=settings.wa||{};$('#wl').value=wa.l||'';$('#wt').value=wa.t||''}
+function renderHead(){const[y,m]=settings.month.split('-').map(Number);$('#mt').textContent=MESES[m-1].toUpperCase()+'/'+y;$('#jmes').textContent=MESES[m-1]+'/'+y;$('#mon').value=settings.month;$('#pm').value=settings.pm;$('#cd').value=ceiaDate();const px=settings.pix||{};$('#pk').value=px.key||'';$('#pt').value=px.type||'auto';$('#pn').value=px.name||'';$('#pc').value=px.city||'';const wa=settings.wa||{};$('#wl').value=wa.l||'';$('#wt').value=wa.t||''}
 function renderForm(){const box=$('#weeks');box.replaceChildren();const nomeSel=$('#nome').value,exCount=nomeSel?userCount(nomeSel):0,absent=!!(nomeSel&&myAus(nomeSel));$('#cota').textContent=nomeSel?(absent?'Ausente justificado neste mês: não é possível se inscrever.':exCount+' de '+MAX_P+' cultos usados neste mês'):'';
  weeks(settings.month).forEach(wk=>{const w=h('div',{class:'wk'});
   cols(wk).forEach(([t,dt,lab,sp,sf])=>{if(!dt)return;if(sp){if(t==='m')w.append(h('div',{class:'row sp'},dm(dt)+' · Consagração (manhã) e Santa Ceia (noite): todos os diáconos'));return}const k=key(dt,t),me=curId(k),lim=t!=='n',n=svcCount(k,me),full=lim&&n>=SVC_MAX,locked=!isAdmin&&!!me&&signups.some(s=>s.id===me),femNo=!!sf&&!!nomeSel&&!WOMEN.has(nomeSel),on=sel.has(k)&&!full&&!locked&&!absent;if(!on)sel.delete(k);const capped=!on&&!(me&&signups.some(s=>s.id===me))&&exCount+sel.size>=MAX_P;
@@ -1513,7 +1570,7 @@ function renderTable(){const m=bySvc(),g=h('div',{class:'grid'});
  weeks(settings.month).forEach(wk=>{const cs=cols(wk);
   cs.forEach(([t,dt,lab,sp,sf])=>g.append(h('div',{class:'hd'+(sp?' sp':'')},dt?dm(dt)+' ('+lab+')'+(sf?' '+sf:''):'')));
   cs.forEach(([t,dt,lab,sp])=>g.append(sp?h('div',{class:'bd sp'},h('div',{},sp),h('div',{},'(TODOS OS DIÁCONOS)')):h('div',{class:'bd'},dt?cellBody(m.get(key(dt,t))):'')))});
- $('#tbl').replaceChildren(g);$('#adm').textContent=isAdmin?'Toque em um nome para removê-lo da escala.':'Depois de inscrito(a), só o administrador pode alterar ou remover nomes.';renderForm();renderCeia();renderRank();renderPix();renderWa();renderAdminOnly()}
+ $('#tbl').replaceChildren(g);$('#adm').textContent=isAdmin?'Toque em um nome para removê-lo da escala.':'Depois de inscrito(a), só o administrador pode alterar ou remover nomes.';renderForm();renderCeia();renderRank();renderPix();renderWa();renderAdminOnly();applyPeople();renderPeople();renderEvents()}
 function renderAll(){renderHead();renderForm();renderTable()}
 
 /* ---------- inscrição ---------- */
@@ -1618,32 +1675,47 @@ $('#cjpg').addEventListener('click',async()=>{if(!isAdmin)return;const jm=$('#cj
 /* ---------- PIX e frequência ---------- */
 function crc16(str){let crc=0xFFFF;for(let i=0;i<str.length;i++){crc^=str.charCodeAt(i)<<8;for(let j=0;j<8;j++){crc=(crc&0x8000)?((crc<<1)^0x1021):(crc<<1);crc&=0xFFFF}}return crc.toString(16).toUpperCase().padStart(4,'0')}
 const tlv=(id,v)=>id+String(v.length).padStart(2,'0')+v;
+function cpfOk(d){if(!/^\d{11}$/.test(d)||/^(\d)\1+$/.test(d))return false;const f=n=>{let s=0;for(let i=0;i<n;i++)s+=+d[i]*(n+1-i);const r=s*10%11;return r===10?0:r};return f(9)===+d[9]&&f(10)===+d[10]}
+function cnpjOk(d){if(!/^\d{14}$/.test(d)||/^(\d)\1+$/.test(d))return false;const f=n=>{const w=n===12?[5,4,3,2,9,8,7,6,5,4,3,2]:[6,5,4,3,2,9,8,7,6,5,4,3,2];let s=0;for(let i=0;i<n;i++)s+=+d[i]*w[i];const r=s%11;return r<2?0:11-r};return f(12)===+d[12]&&f(13)===+d[13]}
+const KTYPE={cpf:'CPF',cnpj:'CNPJ',tel:'Telefone',email:'E-mail',evp:'Aleatória'};
+function normKey(raw,type){const k=String(raw||'').trim(),d=k.replace(/\D/g,'');type=type||'auto';
+ if(type==='auto'){if(k.includes('@'))type='email';else if(/^[0-9a-f]{8}-?[0-9a-f]{4}-?[0-9a-f]{4}-?[0-9a-f]{4}-?[0-9a-f]{12}$/i.test(k))type='evp';else if(k.startsWith('+'))type='tel';else if(d.length===14)type='cnpj';else if(d.length===11&&cpfOk(d))type='cpf';else if(d.length>=10&&d.length<=13)type='tel';else return{err:'Não reconheci o tipo da chave. Escolha o tipo em "Tipo da chave PIX".'}}
+ if(type==='email'){const e=k.toLowerCase().replace(/\s/g,'');return /^[^@]+@[^@]+\.[^@]+$/.test(e)?{key:e,type}:{err:'E-mail inválido.'}}
+ if(type==='evp'){const h=k.toLowerCase().replace(/[^0-9a-f]/g,'');return h.length===32?{key:h.replace(/^(.{8})(.{4})(.{4})(.{4})(.{12})$/,'$1-$2-$3-$4-$5'),type}:{err:'Chave aleatória deve ter 32 letras e números.'}}
+ if(type==='cpf')return cpfOk(d)?{key:d,type}:{err:'CPF inválido. Confira os números.'};
+ if(type==='cnpj')return cnpjOk(d)?{key:d,type}:{err:'CNPJ inválido. Confira os números.'};
+ if(type==='tel'){let t=d;if(t.length===10||t.length===11)t='55'+t;return /^55\d{10,11}$/.test(t)?{key:'+'+t,type}:{err:'Telefone inválido. Use DDD + número, ex.: 71999999999.'}}
+ return{err:'Chave inválida.'}}
+function fmtKey(n){const k=n.key;if(n.type==='cpf')return k.replace(/^(\d{3})(\d{3})(\d{3})(\d{2})$/,'$1.$2.$3-$4');if(n.type==='cnpj')return k.replace(/^(\d{2})(\d{3})(\d{3})(\d{4})(\d{2})$/,'$1.$2.$3/$4-$5');if(n.type==='tel')return k.replace(/^\+55(\d{2})(\d{4,5})(\d{4})$/,'+55 ($1) $2-$3');return k}
 function pixPayload(key,name,city,amount){
  const clean=t=>t.normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^A-Za-z0-9 ]/g,'').trim();
  const nm=clean(name).slice(0,25)||'IGREJA',ct=clean(city).slice(0,15)||'BRASIL';
- let p=tlv('00','01')+tlv('01','11')+tlv('26',tlv('00','br.gov.bcb.pix')+tlv('01',key.trim()))+tlv('52','0000')+tlv('53','986');
+ let mai=tlv('00','br.gov.bcb.pix')+tlv('01',key);const desc='Contribuicao da Santa Ceia'.slice(0,Math.max(0,99-mai.length-4));if(desc.length>=8)mai+=tlv('02',desc);
+ let p=tlv('00','01')+tlv('01','11')+tlv('26',mai)+tlv('52','0000')+tlv('53','986');
  if(amount)p+=tlv('54',amount.toFixed(2));
  p+=tlv('58','BR')+tlv('59',nm)+tlv('60',ct)+tlv('62',tlv('05','***'))+'6304';
  return p+crc16(p)}
-function showPix(amount){const px=settings.pix;if(!px||!px.key)return;
- const code=pixPayload(px.key,px.name||'',px.city||'',amount),cv=$('#qr'),ctx=cv.getContext('2d');
+function showPix(amount){const px=settings.pix;if(!px||!px.key)return;const nk=normKey(px.key,px.type);if(nk.err){$('#pixOut').hidden=false;$('#pixCode').value='';$('#qr').hidden=true;$('#pixMsg').textContent='Chave PIX com problema: '+nk.err+' Avise um administrador.';return}
+ const code=pixPayload(nk.key,px.name||'',px.city||'',amount),cv=$('#qr'),ctx=cv.getContext('2d');
  $('#pixOut').hidden=false;$('#pixCode').value=code;$('#pixMsg').textContent='';
  $('#pixInfo').textContent=(amount?'Valor: R$ '+amount.toFixed(2).replace('.',','):'Valor livre: digite o valor no aplicativo do banco')+(px.name?' · Recebedor: '+px.name:'');
  const q=window.QRLib?makeQR(code):null;if(q){const n=q.getModuleCount(),z=Math.max(3,Math.floor(300/(n+8)));
   cv.width=cv.height=(n+8)*z;ctx.fillStyle='#fff';ctx.fillRect(0,0,cv.width,cv.height);ctx.fillStyle='#000';
   for(let r=0;r<n;r++)for(let c=0;c<n;c++)if(q.isDark(r,c))ctx.fillRect((c+4)*z,(r+4)*z,z,z);cv.hidden=false}
  else{cv.hidden=true;$('#pixMsg').textContent='Não foi possível gerar o QR Code aqui. Use o código PIX copia e cola abaixo.'}}
-function renderPix(){const ok=!!(settings.pix&&settings.pix.key);$('#pixBox').hidden=!ok;if(!ok)$('#pixOut').hidden=true}
+function renderPix(){const px=settings.pix||{},ok=!!px.key,nk=ok?normKey(px.key,px.type):null;$('#pixBox').hidden=!ok;if(!ok)$('#pixOut').hidden=true;
+ if(nk){$('#pkShow').textContent=nk.err?px.key:fmtKey(nk);$('#pkType').textContent=nk.err?'':'('+KTYPE[nk.type]+')';$('#pkName').textContent=px.name?'Recebedor: '+px.name+(px.city?' · '+px.city:''):'';$('#pkCheck').className='hint'+(nk.err?' msg err':'');$('#pkCheck').textContent=nk.err?'Chave PIX: '+nk.err:'Chave PIX reconhecida: '+KTYPE[nk.type]+' · '+fmtKey(nk)}else $('#pkCheck').textContent=''}
 [10,20,50,100,0].forEach(v=>$('#amts').append(h('button',{class:'sec',type:'button',onclick:()=>showPix(v)},v?'R$ '+v:'Outro valor')));
 $('#pixCopy').addEventListener('click',async()=>{const t=$('#pixCode'),m=$('#pixMsg');try{await navigator.clipboard.writeText(t.value);m.textContent='Código copiado.'}catch(e){t.select();m.textContent='Selecione e copie o código acima.'}});
-['#pk','#pn','#pc'].forEach(i=>$(i).addEventListener('change',()=>{settings.pix={key:$('#pk').value.trim(),name:$('#pn').value.trim(),city:$('#pc').value.trim()};setSettings();renderPix()}));
+['#pk','#pn','#pc','#pt'].forEach(i=>$(i).addEventListener('change',()=>{settings.pix={key:$('#pk').value.trim(),type:$('#pt').value,name:$('#pn').value.trim(),city:$('#pc').value.trim()};setSettings();renderPix()}));
+$('#pkCopy').addEventListener('click',async()=>{const px=settings.pix||{},nk=normKey(px.key,px.type),m=$('#pixMsg');$('#pixOut').hidden=false;$('#qr').hidden=true;try{await navigator.clipboard.writeText(nk.err?px.key:nk.key);m.textContent='Chave PIX copiada.'}catch(e){m.textContent='Copie a chave: '+(nk.err?px.key:nk.key)}});
 function renderRank(){const box=$('#rankBox');box.hidden=!isAdmin;if(!isAdmin)return;
- const m=new Map(),mk=()=>({t:0,w:0,d:0,c:0,j:0,cur:false});NAMES.forEach(n=>m.set(n,{n,...mk()}));
+ const m=new Map(),mk=()=>({t:0,w:0,d:0,c:0,e:0,j:0,cur:false});NAMES.forEach(n=>m.set(n,{n,...mk()}));
  signups.forEach(s=>{if(!s.name)return;const o=m.get(s.name)||{n:s.name,...mk()},v=String(s.svc);
   if(v.startsWith('aus|')){o.j++;if(v==='aus|'+settings.month)o.cur=true}
-  else{o.t++;if(v.startsWith('ceia|'))o.c++;else if(v.endsWith('|w'))o.w++;else o.d++}m.set(s.name,o)});
+  else{o.t++;if(v.startsWith('ceia|'))o.c++;else if(v.startsWith('ev|'))o.e++;else if(v.endsWith('|w'))o.w++;else o.d++}m.set(s.name,o)});
  const all=[...m.values()].sort((a,b)=>b.t-a.t||a.n.localeCompare(b.n,'pt-BR'));
- $('#rank').replaceChildren(h('table',{class:'rk'},h('tr',{},['#','Diácono','Total','Quartas','Domingos','Santa Ceia','Just.'].map(x=>h('th',{},x))),all.map((o,i)=>h('tr',{class:i<10&&o.t>0?'top':''},h('td',{},String(i+1)),h('td',{class:'n'},(i<10&&o.t>0?'★ ':'')+o.n+(o.cur?' · ausente justificado':'')),h('td',{},h('b',{},String(o.t))),h('td',{},String(o.w)),h('td',{},String(o.d)),h('td',{},String(o.c)),h('td',{},String(o.j))))));
+ $('#rank').replaceChildren(h('table',{class:'rk'},h('tr',{},['#','Diácono','Total','Quartas','Domingos','Santa Ceia','Eventos','Just.'].map(x=>h('th',{},x))),all.map((o,i)=>h('tr',{class:i<10&&o.t>0?'top':''},h('td',{},String(i+1)),h('td',{class:'n'},(i<10&&o.t>0?'★ ':'')+o.n+(o.cur?' · ausente justificado':'')),h('td',{},h('b',{},String(o.t))),h('td',{},String(o.w)),h('td',{},String(o.d)),h('td',{},String(o.c)),h('td',{},String(o.e)),h('td',{},String(o.j))))));
  const js=signups.filter(s=>String(s.svc).startsWith('aus|')).sort((a,b)=>String(b.svc).localeCompare(String(a.svc))||a.name.localeCompare(b.name,'pt-BR')),jb=$('#just');
  if(!js.length){jb.replaceChildren(h('p',{style:'padding:12px;margin:0'},'Nenhuma ausência justificada.'));return}
  jb.replaceChildren(h('table',{class:'rk'},h('tr',{},['Diácono','Mês','Motivo',''].map(x=>h('th',{},x))),js.map(s=>{const[y,mo]=s.svc.slice(4).split('-').map(Number);return h('tr',{},h('td',{class:'n'},s.name),h('td',{},MESES[mo-1]+'/'+y),h('td',{},s.role),h('td',{},h('button',{class:'nm',type:'button',onclick:()=>store.del(s.id)},'Remover')))})))}
@@ -1664,7 +1736,7 @@ function waLink(t){const d=String(t||'').replace(/\D/g,'');if(d.length<10)return
 function renderWa(){const wa=settings.wa||{},box=$('#waBtns');box.replaceChildren();
  [['Dc. Leandro',wa.l],['Pr. Tiago',wa.t]].forEach(([n,t])=>{const u=waLink(t);if(u)box.append(h('a',{class:'wabtn',href:u,target:'_blank',rel:'noopener'},'WhatsApp '+n))});
  $('#waBox').hidden=!box.children.length}
-function renderAdminOnly(){const a=isAdmin;['#jpg','#cjpg'].forEach(i=>$(i).parentElement.hidden=!a);['#jmsg','#cjmsg'].forEach(i=>$(i).hidden=!a);if(!a){$('#prev').hidden=true;$('#cprev').hidden=true}}
+function renderAdminOnly(){const a=isAdmin;['#pplBox','#evAdm'].forEach(i=>$(i).hidden=!a);['#jpg','#cjpg'].forEach(i=>$(i).parentElement.hidden=!a);['#jmsg','#cjmsg'].forEach(i=>$(i).hidden=!a);if(!a){$('#prev').hidden=true;$('#cprev').hidden=true}}
 ['#wl','#wt'].forEach(i=>$(i).addEventListener('change',()=>{settings.wa={l:$('#wl').value.trim(),t:$('#wt').value.trim()};setSettings();renderWa()}));
 
 function tab(n){document.querySelectorAll('[data-tab]').forEach(e=>e.classList.toggle('off',e.dataset.tab!==n));document.querySelectorAll('.tabs button').forEach(b=>b.setAttribute('aria-selected',String(b.dataset.t===n)));window.scrollTo({top:0})}
@@ -1677,6 +1749,70 @@ function scheduleText(){const m=bySvc(),[y,mo]=settings.month.split('-').map(Num
 $('#ctext').addEventListener('click',async()=>{if(!isAdmin)return;const jm=$('#jmsg');jm.className='msg';try{await navigator.clipboard.writeText(scheduleText());jm.textContent='Texto copiado. Cole no WhatsApp.'}catch(e){jm.className='msg err';jm.textContent='Não foi possível copiar.'}});
 tab('insc');
 
+/* ---------- diáconos ---------- */
+const DEF_PEOPLE=NAMES.map(n=>({n,f:WOMEN.has(n)}));
+const sortPt=(a,b)=>a.localeCompare(b,'pt-BR');
+function people(){return Array.isArray(settings.people)&&settings.people.length?settings.people:DEF_PEOPLE}
+function fillNames(id){const el=$(id),v=el.value;el.replaceChildren(h('option',{value:''},'Selecione seu nome'),...NAMES.map(n=>h('option',{value:n,selected:n===v},n)))}
+let peopleSig='';
+function applyPeople(){const p=people();NAMES=p.map(x=>x.n).sort(sortPt);WOMEN=new Set(p.filter(x=>x.f).map(x=>x.n));const sig=NAMES.join('|');if(sig===peopleSig&&$('#en').options.length>1)return;peopleSig=sig;['#nome','#cn','#jn','#en'].forEach(fillNames)}
+function renderPeople(){if(!isAdmin)return;const p=people().slice().sort((a,b)=>sortPt(a.n,b.n));$('#pcount').textContent=p.length+' diáconos cadastrados';
+ $('#plist').replaceChildren(...p.map(x=>h('li',{},h('span',{},x.n,h('small',{},' · '+(x.f?'diaconisa':'diácono'))),h('button',{class:'xbtn',type:'button',style:'color:var(--navy)',title:'Trocar para '+(x.f?'diácono':'diaconisa'),'aria-label':'Trocar '+x.n+' para '+(x.f?'diácono':'diaconisa'),onclick:()=>{settings.people=people().map(y=>y.n===x.n?{n:y.n,f:!y.f}:y);setSettings();renderAll()}},'Trocar'),h('button',{class:'xbtn',type:'button','aria-label':'Remover '+x.n,onclick:()=>{const pm=$('#pmsg');settings.people=people().filter(y=>y.n!==x.n);setSettings();renderAll();pm.className='msg';pm.textContent=x.n+' removido(a) da lista.'}},'Remover'))))}
+$('#padd').addEventListener('click',()=>{const pm=$('#pmsg'),n=$('#pnew').value.trim().replace(/\s+/g,' ');pm.className='msg';
+ if(!n){pm.className='msg err';pm.textContent='Digite o nome.';$('#pnew').focus();return}
+ if(people().some(x=>x.n.toLowerCase()===n.toLowerCase())){pm.className='msg err';pm.textContent=n+' já está na lista.';return}
+ settings.people=[...people(),{n,f:$('#pfem').value==='f'}];setSettings();$('#pnew').value='';$('#pfem').value='m';renderAll();pm.textContent=n+' adicionado(a) à lista.'});
+
+/* ---------- eventos ---------- */
+function evs(){return(settings.events||[]).slice().sort((a,b)=>String(a.date).localeCompare(String(b.date)))}
+function parseRoles(t){return String(t).split(',').map(x=>x.trim()).filter(Boolean).map(x=>{const m=x.match(/^(.*?)(?:\s*[:=]\s*(\d+))?$/);return[m[1].trim(),m[2]?+m[2]:0]}).filter(r=>r[0])}
+const evId=(n,e)=>slug(n)+'_ev_'+e.id,evL=e=>signups.filter(s=>s.svc==='ev|'+e.id);
+function evRoleOptions(){const e=evs().find(x=>x.id===$('#ev').value),er=$('#er'),cur=er.value;if(!e){er.replaceChildren();return}
+ const n=$('#en').value,me=n?evId(n,e):null,L=evL(e);
+ er.replaceChildren(...e.roles.map(([r,m])=>{const c=L.filter(s=>s.role===r&&s.id!==me).length,full=m&&c>=m;return h('option',{value:r,disabled:!!full,selected:cur===r},r+' ('+c+(m?'/'+m:'')+')'+(full?' · completo':''))}))}
+function evText(e){const L=evL(e);let t='*'+e.title.toUpperCase()+'*\n'+fmtD(e.date)+(e.time?' · '+e.time:'')+'\n';if(e.note)t+=e.note+'\n';
+ e.roles.forEach(([r])=>{const a=L.filter(s=>s.role===r).sort((p,q)=>(p.ts||0)-(q.ts||0));t+='\n*'+r+':* '+(a.length?a.map(s=>s.name).join(', '):'—')});return t}
+function renderEvents(){const list=evs(),sel=$('#ev'),cur=sel.value;$('#evForm').hidden=!list.length;
+ sel.replaceChildren(...list.map(e=>h('option',{value:e.id,selected:e.id===cur},fmtD(e.date)+' · '+e.title)));evRoleOptions();
+ const box=$('#evList');if(!list.length){box.replaceChildren(h('p',{class:'hint'},'Nenhum evento extra cadastrado.'));return}
+ box.replaceChildren(...list.map(e=>{const L=evL(e),g=h('div',{class:'cg'});
+  e.roles.forEach(([r,m])=>{const a=L.filter(s=>s.role===r).sort((p,q)=>(p.ts||0)-(q.ts||0)),b=h('div',{class:'bd'});
+   if(a.length){const dv=h('div');a.forEach((s,i)=>{if(i)dv.append(', ');dv.append(isAdmin?h('button',{class:'nm',type:'button',title:'Remover '+s.name,'aria-label':'Remover '+s.name,onclick:()=>store.del(s.id)},s.name):h('span',{},s.name))});b.append(dv)}else b.append(h('span',{class:'empty'},'—'));
+   g.append(h('div',{class:'hd'},r.toUpperCase()+(m?' · '+a.length+'/'+m:' · '+a.length)),b)});
+  const msg=h('p',{class:'msg',role:'status','aria-live':'polite'});
+  const acts=isAdmin?h('p',{class:'acts'},
+   h('button',{class:'sec',type:'button',onclick:async()=>{msg.className='msg';try{await navigator.clipboard.writeText(evText(e));msg.textContent='Texto copiado. Cole no WhatsApp.'}catch(x){msg.className='msg err';msg.textContent='Não foi possível copiar.'}}},'Copiar texto (WhatsApp)'),
+   h('button',{class:'sec',type:'button',onclick:()=>evJpg(e,msg)},'Baixar JPG'),
+   h('button',{class:'xbtn',type:'button',onclick:()=>{if(L.length&&msg.dataset.ok!=='1'){msg.dataset.ok='1';msg.className='msg err';msg.textContent='Este evento tem '+L.length+' inscrição(ões). Toque em "Excluir evento" de novo para confirmar.';return}settings.events=(settings.events||[]).filter(x=>x.id!==e.id);setSettings();renderAll()}},'Excluir evento')):'';
+  return h('div',{class:'evc'},h('h3',{},e.title),h('p',{class:'hint',style:'margin:0'},fmtD(e.date)+(e.time?' · '+e.time:'')),e.note?h('p',{class:'dress',style:'margin:8px 0 0'},e.note):'',h('div',{class:'tbl'},g),acts,msg)}))}
+$('#ev').addEventListener('change',evRoleOptions);$('#en').addEventListener('change',evRoleOptions);
+$('#esend').addEventListener('click',async()=>{const m=$('#emsg'),er=t=>{m.className='msg err';m.textContent=t};m.className='msg';
+ const e=evs().find(x=>x.id===$('#ev').value),n=$('#en').value,r=$('#er').value;
+ if(!e){er('Escolha o evento.');return}if(!n){er('Selecione seu nome.');$('#en').focus();return}if(!r){er('Escolha a função.');return}
+ const id=evId(n,e);if(!isAdmin&&signups.some(s=>s.id===id)){er('Você já está neste evento. Só o administrador pode alterar.');return}
+ const max=(e.roles.find(x=>x[0]===r)||[])[1]||0;if(max&&evL(e).filter(s=>s.role===r&&s.id!==id).length>=max){er('Essa função já está completa. Escolha outra.');evRoleOptions();return}
+ try{await store.set(id,{name:n,svc:'ev|'+e.id,role:r,ts:Date.now()});m.textContent=n+', você está na escala de '+e.title+': '+r+'.';$('#en').value='';renderEvents()}catch(x){er('Não foi possível salvar. Tente de novo.')}});
+$('#ecreate').addEventListener('click',()=>{const m=$('#ecmsg'),er=t=>{m.className='msg err';m.textContent=t};m.className='msg';
+ const title=$('#et').value.trim().replace(/\s+/g,' '),date=$('#ed').value,time=$('#eh').value.trim(),roles=parseRoles($('#ef').value),note=$('#eo').value.trim();
+ if(!title){er('Digite o nome do evento.');$('#et').focus();return}if(!date){er('Escolha a data.');$('#ed').focus();return}if(!roles.length){er('Informe pelo menos uma função.');$('#ef').focus();return}
+ const id=Date.now().toString(36);settings.events=[...(settings.events||[]),{id,title,date,time,note,roles}];setSettings();
+ $('#et').value='';$('#eh').value='';$('#eo').value='';renderAll();m.textContent='Evento "'+title+'" criado. Ele aparece na aba Eventos.'});
+async function evJpg(e,msg){if(!isAdmin)return;msg.className='msg';msg.textContent='Gerando imagem…';
+ try{const W=1200,pad=40,c=document.createElement('canvas');c.width=W;c.height=10;const x=c.getContext('2d'),L=evL(e);
+  const note=e.note?wrap(x,[{t:e.note}],W-2*pad,24):[];
+  const bl=e.roles.map(([r,mx])=>{const a=L.filter(s=>s.role===r).sort((p,q)=>(p.ts||0)-(q.ts||0));return{t:r.toUpperCase()+(mx?' ('+mx+' pessoas)':''),ls:a.length?wrap(x,[{t:a.map(s=>s.name).join(', ')}],W-2*pad,26):[]}});
+  const bh=b=>Math.max(70,b.ls.length*34+30),H=150+(note.length?note.length*32+30:10)+bl.reduce((a,b)=>a+42+bh(b),0)+90;
+  c.height=H;x.textBaseline='middle';x.fillStyle='#fff';x.fillRect(0,0,W,H);x.fillStyle='#f00';x.fillRect(0,0,W,120);x.fillStyle='#fff';x.textAlign='center';
+  let fs=44;x.font='bold '+fs+'px Arial';const tt=e.title.toUpperCase();while(x.measureText(tt).width>W-60&&fs>24){fs-=2;x.font='bold '+fs+'px Arial'}x.fillText(tt,W/2,42);
+  x.font='bold 28px Arial';x.fillText('ESCALA DO DIACONATO · '+fmtD(e.date)+(e.time?' · '+e.time:''),W/2,92);
+  let yy=150;if(note.length){x.fillStyle='#000';draw(x,note,pad,yy,32,24,'left');yy+=note.length*32+30}else yy+=10;x.lineWidth=1;x.strokeStyle='#000';
+  bl.forEach(b=>{x.fillStyle='#4f81bd';x.fillRect(0,yy,W,42);x.strokeRect(0,yy,W,42);x.fillStyle='#fff';x.textAlign='center';x.font='bold 26px Arial';x.fillText(b.t,W/2,yy+22);yy+=42;
+   x.strokeRect(0,yy,W,bh(b));x.fillStyle='#000';draw(x,b.ls,W/2,yy+(bh(b)-b.ls.length*34)/2+17,34,26,'center');yy+=bh(b)});
+  x.fillStyle='#000';x.textAlign='center';x.font='bold 26px Arial';x.fillText('Servindo com excelência, amor e unidade.',W/2,yy+45);
+  const blob=await new Promise(r=>c.toBlob(r,'image/jpeg',.93)),url=URL.createObjectURL(blob),a=document.createElement('a');
+  a.href=url;a.download='escala-'+slug(e.title)+'-'+e.date+'.jpg';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),4000);
+  msg.textContent='Imagem baixada.'}catch(x){msg.className='msg err';msg.textContent='Não foi possível gerar a imagem.'}}
+
 /* ---------- início ---------- */
 try{const c=JSON.parse(localStorage.getItem(LS+'-cfg')||'null');if(c&&c.month){settings=c}}catch(e){}
 NAMES.forEach(n=>{$('#nome').append(h('option',{value:n},n));$('#cn').append(h('option',{value:n},n));$('#jn').append(h('option',{value:n},n))});$('#nome').addEventListener('change',renderForm);$('#cn').addEventListener('change',renderCeia);$('#cd').addEventListener('change',e=>{if(!e.target.value)return;settings.ceia=e.target.value;renderAll();setSettings()});localLoad();renderAll();$('#cfgBox').hidden=false;$('#mode').textContent='Modo local · inscrições só neste aparelho';
@@ -1687,7 +1823,7 @@ NAMES.forEach(n=>{$('#nome').append(h('option',{value:n},n));$('#cn').append(h('
  dbRef=fdb;isAdmin=false;signups=[];renderAdminOnly();renderRank();$('#cfgBox').hidden=true;$('#admBox').hidden=false;
  $('#mode').textContent='Escala compartilhada · atualiza em tempo real';
  fdb.collection('signups').onSnapshot(s=>{signups=s.docs.map(x=>({id:x.id,...x.data()}));renderTable()},()=>{$('#mode').textContent='Não foi possível carregar as inscrições. Confira a conexão e as regras do Firestore.'});
- fdb.doc('settings/main').onSnapshot(s=>{const v=s&&data(s);if(v&&v.month){settings={month:v.month,pm:v.pm||'Noite',ceia:v.ceia||undefined,pix:v.pix||undefined,wa:v.wa||undefined};sel.clear();renderAll()}},()=>{});
+ fdb.doc('settings/main').onSnapshot(s=>{const v=s&&data(s);if(v&&v.month){settings={month:v.month,pm:v.pm||'Noite',ceia:v.ceia||undefined,pix:v.pix||undefined,wa:v.wa||undefined,people:v.people||undefined,events:v.events||[]};sel.clear();renderAll()}},()=>{});
  fauth.onAuthStateChanged(u=>{isAdmin=!!u;$('#cfgBox').hidden=!isAdmin;$('#alogin').hidden=isAdmin;$('#alogout').hidden=!isAdmin;$('#ae').parentElement.hidden=isAdmin;$('#ap').parentElement.hidden=isAdmin;$('#amsg').className='msg';$('#amsg').textContent=isAdmin?'Você está logado como administrador.':'';renderAll()});
  $('#alogin').addEventListener('click',()=>{const m=$('#amsg');m.className='msg';fauth.signInWithEmailAndPassword($('#ae').value.trim(),$('#ap').value).catch(()=>{m.className='msg err';m.textContent='E-mail ou senha incorretos.'})});
  $('#alogout').addEventListener('click',()=>fauth.signOut());
